@@ -623,7 +623,10 @@ admin: () => {
     // Only the overdue books' pending counts as overdue; the rest of an author's balance may still be on schedule.
     const overAmt = v => v.rows.reduce((t, r) => t + (r.row && r.row.payout_status === 'Overdue' ? r.row.royalty_pending : 0), 0);
     const over = views.filter(v => v.s.any_overdue).sort((a, b) => overAmt(b) - overAmt(a));
-    const eligible = views.filter(v => v.s.totals.pending > 0);
+    // Bulk skips anyone who already got a summary in the last 24 hours, single sends included.
+    const sentToday = id => logs.some(l => l.author_id === id && l.status === 'Success' && now - (toDate(l.created) || 0) < 86400000);
+    const owed = views.filter(v => v.s.totals.pending > 0), eligible = owed.filter(v => !sentToday(v.author.author_id));
+    S.eligibleIds = eligible.map(v => v.author.author_id);
     const cities = [...new Set(views.map(v => v.author.city).filter(Boolean))].sort();
     const list = views.filter(v => (!S.q || v.author.name.toLowerCase().includes(S.q.toLowerCase()))
       && (!S.city || v.author.city === S.city) && (S.status === 'All' || v.s.payout_status === S.status))
@@ -655,7 +658,8 @@ admin: () => {
               ? `<button class="bl-btn ghost" data-act="bulk" ${eligible.length ? '' : 'disabled'}>Send again</button>
                  <span class="bl-sub">${bulkDone.waiting ? `Bulk send: ${bulkDone.waiting} still sending…` : `Bulk send finished ${fmtTime(new Date(bulk.started).toISOString())}:`}</span>
                  ${bulkDone.sent ? `<span class="bl-badge s-paid">${bulkDone.sent} sent</span>` : ''}${bulkDone.failed ? `<span class="bl-badge s-over">${bulkDone.failed} failed</span>` : ''}`
-              : `<button class="bl-btn" data-act="bulk" ${eligible.length ? '' : 'disabled'}>Send summaries to ${eligible.length} ${eligible.length === 1 ? 'author' : 'authors'} with pending royalties</button>`}
+              : `<button class="bl-btn" data-act="bulk" ${eligible.length ? '' : 'disabled'}>Send summaries to ${eligible.length} ${eligible.length === 1 ? 'author' : 'authors'} with pending royalties</button>
+                 ${owed.length > eligible.length ? `<span class="bl-sub">${owed.length - eligible.length} already sent in the last 24 hours</span>` : ''}`}
           </div></div>
         ${donut(tot('paid'), tot('pending'), 'All royalties')}
       </section>
@@ -770,8 +774,7 @@ admin: () => {
       else if (t.dataset.act === 'logout') { return bubbleCall('logout', 'x'); }
       else if (t.dataset.act === 'bulk-stop') { if (S.bulk) S.bulk.stopped = true; clearTimeout(S.bulkTimer); S.bulk = null; }
       else if (t.dataset.act === 'bulk') {
-        const books = blRead('books'), payouts = blRead('payouts');
-        const ids = blRead('authors').map(a => authorView(a, books, payouts)).filter(v => v.s.totals.pending > 0).map(v => v.author.author_id);
+        const ids = S.eligibleIds || []; if (!ids.length) return;
         S.bulk = { ids, i: 0, started: Date.now() }; return bulkStep();
       } else return;
       render();
