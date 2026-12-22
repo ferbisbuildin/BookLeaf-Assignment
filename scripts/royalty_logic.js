@@ -1,4 +1,4 @@
-// Single source of the royalty rules. Used by import_to_bubble.js (stores statuses in Bubble)
+// Single source of the royalty rules. Used by the portal UI
 // and inlined into the n8n "Build AI Prompt" Code node by build_workflow.js.
 // Field names are the dataset's own; Bubble fields use the same names, so the Data API returns them unchanged.
 
@@ -52,7 +52,6 @@ function summarise(author, books, today = asOfDate()) {
   const statuses = rows.map(r => r.payout_status);
   return {
     author_name: author.name,
-    author_email: author.email,
     as_of_date: today.toISOString().slice(0, 10),
     published_books: rows.filter(isPublished),
     in_production_books: rows.filter(r => !isPublished(r))
