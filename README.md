@@ -6,6 +6,7 @@ Authors log in and see their books, royalties, payout history and payout status.
 
 | | |
 |---|---|
+| **App** | https://vardanagarwal11.bubbleapps.io/version-test |
 | **Admin login** | `admin@bookleaf.test` / `j49{xDG<` |
 | **Author login** | `priya.sharma@email.com` / `m<YI5y/3` |
 | **Access** | The reviewer is invited to the n8n workspace. They could not be added as a Bubble collaborator: Bubble's free plan doesn't allow collaborators, so the app's structure is described in this README instead. |
