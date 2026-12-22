@@ -1,0 +1,3065 @@
+{
+  "authors": [
+    {
+      "author_id": "AUTH101",
+      "name": "Sneha Kapoor",
+      "email": "sneha.kapoor@example.com",
+      "phone": "+91 91159 99348",
+      "city": "Mumbai",
+      "joined_date": "2024-03-22",
+      "books": [
+        {
+          "book_id": "BK101",
+          "title": "Nilgiri Arithmetic",
+          "isbn": "978-93-90101-01-1",
+          "genre": "Memoir",
+          "publication_date": "2026-07-24",
+          "status": "Published & Live",
+          "mrp": 350,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 40,
+          "total_royalty_earned": 2000,
+          "royalty_paid": 1000,
+          "royalty_pending": 1000,
+          "last_royalty_payout_date": "2026-06-04",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon India",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK102",
+          "title": "Paper Market",
+          "isbn": "978-93-90102-02-2",
+          "genre": "Biography",
+          "publication_date": "2026-06-04",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 20,
+          "total_royalty_earned": 900,
+          "royalty_paid": 1,
+          "royalty_pending": 899,
+          "last_royalty_payout_date": "2026-06-24",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK103",
+          "title": "Southern Tiger",
+          "isbn": "978-93-90103-03-3",
+          "genre": "Biography",
+          "publication_date": "2026-09-22",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 50,
+          "total_royalty_earned": 3000,
+          "royalty_paid": 0,
+          "royalty_pending": 3000,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon India",
+            "Flipkart"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH102",
+      "name": "Kritika Singh",
+      "email": "kritika.singh@example.com",
+      "phone": "+91 93833 40965",
+      "city": "Delhi",
+      "joined_date": "2025-12-27",
+      "books": [
+        {
+          "book_id": "BK104",
+          "title": "Salt House",
+          "isbn": "978-93-90104-04-4",
+          "genre": "Self-Help",
+          "publication_date": "2026-09-21",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 50,
+          "total_royalty_earned": 3000,
+          "royalty_paid": 0,
+          "royalty_pending": 3000,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK105",
+          "title": "Iron Hour",
+          "isbn": "978-93-90105-05-5",
+          "genre": "Biography",
+          "publication_date": "2025-11-16",
+          "status": "Published & Live",
+          "mrp": 599,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 800,
+          "total_royalty_earned": 72000,
+          "royalty_paid": 0,
+          "royalty_pending": 72000,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon India",
+            "BookLeaf Store",
+            "Amazon US",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK106",
+          "title": "Southern Island",
+          "isbn": "978-93-90106-06-6",
+          "genre": "Romance",
+          "publication_date": "2024-08-09",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 31500,
+          "royalty_paid": 0,
+          "royalty_pending": 31500,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon India",
+            "BookLeaf Store",
+            "Amazon UK",
+            "Amazon US",
+            "Flipkart"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH103",
+      "name": "Jyoti Nair",
+      "email": "jyoti.nair@example.com",
+      "phone": "+91 93187 44718",
+      "city": "Hyderabad",
+      "joined_date": "2023-11-27",
+      "books": [
+        {
+          "book_id": "BK107",
+          "title": "Second Paper",
+          "isbn": "978-93-90107-07-7",
+          "genre": "Travel",
+          "publication_date": "2026-02-24",
+          "status": "Published & Live",
+          "mrp": 499,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 100,
+          "total_royalty_earned": 8000,
+          "royalty_paid": 8000,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-12-01",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon India",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK108",
+          "title": "Broken Season",
+          "isbn": "978-93-90108-08-8",
+          "genre": "Travel",
+          "publication_date": "2024-11-02",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 5,
+          "total_royalty_earned": 600,
+          "royalty_paid": 450,
+          "royalty_pending": 150,
+          "last_royalty_payout_date": "2026-10-30",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK109",
+          "title": "Northern Things",
+          "isbn": "978-93-90109-09-9",
+          "genre": "Spirituality",
+          "publication_date": "2025-01-16",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 300,
+          "total_royalty_earned": 9000,
+          "royalty_paid": 0,
+          "royalty_pending": 9000,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH104",
+      "name": "Swati Agarwal",
+      "email": "swati.agarwal@example.com",
+      "phone": "+91 93562 90719",
+      "city": "Pune",
+      "joined_date": "2026-02-15",
+      "books": [
+        {
+          "book_id": "BK110",
+          "title": "Southern Season",
+          "isbn": "978-93-90110-10-0",
+          "genre": "Business",
+          "publication_date": "2024-08-14",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 840,
+          "royalty_paid": 630,
+          "royalty_pending": 210,
+          "last_royalty_payout_date": "2026-06-17",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK111",
+          "title": "The Quiet Tree",
+          "isbn": "978-93-90111-11-1",
+          "genre": "Non-Fiction",
+          "publication_date": "2026-08-03",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 480,
+          "royalty_paid": 0,
+          "royalty_pending": 480,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Flipkart",
+            "Amazon India",
+            "BookLeaf Store",
+            "Amazon US",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH105",
+      "name": "Ananya Chopra",
+      "email": "ananya.chopra@example.com",
+      "phone": "+91 98373 67073",
+      "city": "Kochi",
+      "joined_date": "2026-08-15",
+      "books": [
+        {
+          "book_id": "BK112",
+          "title": "Open Ledger",
+          "isbn": "978-93-90112-12-2",
+          "genre": "Academic",
+          "publication_date": "2026-07-10",
+          "status": "Published & Live",
+          "mrp": 449,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 300,
+          "total_royalty_earned": 15000,
+          "royalty_paid": 3750,
+          "royalty_pending": 11250,
+          "last_royalty_payout_date": "2026-03-06",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon India",
+            "Flipkart",
+            "Amazon US",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK113",
+          "title": "Banyan Hour",
+          "isbn": "978-93-90113-13-3",
+          "genre": "Thriller",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK114",
+          "title": "Monsoon House",
+          "isbn": "978-93-90114-14-4",
+          "genre": "Thriller",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH106",
+      "name": "Naveen Banerjee",
+      "email": "naveen.banerjee@example.com",
+      "phone": "+91 96424 76807",
+      "city": "Chandigarh",
+      "joined_date": "2025-03-11",
+      "books": [
+        {
+          "book_id": "BK115",
+          "title": "Salt City",
+          "isbn": "978-93-90115-15-5",
+          "genre": "Spirituality",
+          "publication_date": "2025-03-28",
+          "status": "Published & Live",
+          "mrp": 199,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH107",
+      "name": "Isha Kapoor",
+      "email": "isha.kapoor@example.com",
+      "phone": "+91 91191 33259",
+      "city": "Bangalore",
+      "joined_date": "2024-04-25",
+      "books": [
+        {
+          "book_id": "BK116",
+          "title": "Unfinished Tiger",
+          "isbn": "978-93-90116-16-6",
+          "genre": "Science",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK117",
+          "title": "Field Window",
+          "isbn": "978-93-90117-17-7",
+          "genre": "Travel",
+          "publication_date": "2026-09-17",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 90,
+          "total_royalty_earned": 4050,
+          "royalty_paid": 4050,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-10-21",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon US",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK118",
+          "title": "Field Room",
+          "isbn": "978-93-90118-18-8",
+          "genre": "Science",
+          "publication_date": "2024-07-25",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 31500,
+          "royalty_paid": 23625,
+          "royalty_pending": 7875,
+          "last_royalty_payout_date": "2025-08-25",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon India",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK119",
+          "title": "Golden Market",
+          "isbn": "978-93-90119-19-9",
+          "genre": "Science",
+          "publication_date": "2026-09-10",
+          "status": "Published & Live",
+          "mrp": 449,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 200,
+          "total_royalty_earned": 24000,
+          "royalty_paid": 6000,
+          "royalty_pending": 18000,
+          "last_royalty_payout_date": "2026-09-25",
+          "print_partner": "In-House",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH108",
+      "name": "Isha Kapoor",
+      "email": "isha.kapoor@example.com",
+      "phone": "+91 99511 63337",
+      "city": "Lucknow",
+      "joined_date": "2023-10-15",
+      "books": [
+        {
+          "book_id": "BK120",
+          "title": "Second Tiger",
+          "isbn": "978-93-90120-20-0",
+          "genre": "Travel",
+          "publication_date": "2025-11-17",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": []
+        },
+        {
+          "book_id": "BK121",
+          "title": "Broken Harvest",
+          "isbn": "978-93-90121-21-1",
+          "genre": "History",
+          "publication_date": "2026-10-27",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 120,
+          "total_royalty_earned": 10800,
+          "royalty_paid": 0,
+          "royalty_pending": 10800,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon US"
+          ]
+        },
+        {
+          "book_id": "BK122",
+          "title": "Small Commuters",
+          "isbn": "978-93-90122-22-2",
+          "genre": "Children",
+          "publication_date": "2026-08-14",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 600,
+          "royalty_paid": 600,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-10-31",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon US",
+            "Amazon India"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH109",
+      "name": "Raghav Qureshi",
+      "email": "raghav.qureshi@example.com",
+      "phone": "+91 98646 39826",
+      "city": "Nagpur",
+      "joined_date": "2023-07-02",
+      "books": [
+        {
+          "book_id": "BK123",
+          "title": "Hidden Paper",
+          "isbn": "978-93-90123-23-3",
+          "genre": "Thriller",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH110",
+      "name": "Simran Shetty",
+      "email": "simran.shetty@example.com",
+      "phone": "+91 93815 10049",
+      "city": "Kolkata",
+      "joined_date": "2023-07-17",
+      "books": [
+        {
+          "book_id": "BK124",
+          "title": "Silent Tree",
+          "isbn": "978-93-90124-24-4",
+          "genre": "Memoir",
+          "publication_date": "2025-10-13",
+          "status": "Published & Live",
+          "mrp": 599,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 600,
+          "royalty_paid": 0,
+          "royalty_pending": 600,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon UK",
+            "BookLeaf Store",
+            "Amazon India",
+            "Amazon US",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK125",
+          "title": "Salt Arithmetic",
+          "isbn": "978-93-90125-25-5",
+          "genre": "Biography",
+          "publication_date": "2025-03-24",
+          "status": "Published & Live",
+          "mrp": 199,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH111",
+      "name": "Arjun Bose",
+      "email": "arjun.bose@example.com",
+      "phone": "+91 92717 19282",
+      "city": "Jaipur",
+      "joined_date": "2025-06-25",
+      "books": [
+        {
+          "book_id": "BK126",
+          "title": "The Quiet Tiger",
+          "isbn": "978-93-90126-26-6",
+          "genre": "Thriller",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH112",
+      "name": "Zoya Mishra",
+      "email": "zoya.mishra@example.com",
+      "phone": "+91 95123 92602",
+      "city": "Ahmedabad",
+      "joined_date": "2025-11-20",
+      "books": [
+        {
+          "book_id": "BK127",
+          "title": "Borrowed Letter",
+          "isbn": "978-93-90127-27-7",
+          "genre": "Fiction",
+          "publication_date": "2026-11-06",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 120,
+          "total_royalty_earned": 5400,
+          "royalty_paid": 0,
+          "royalty_pending": 5400,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon India",
+            "BookLeaf Store",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH113",
+      "name": "Chirag Kapoor",
+      "email": "chirag.kapoor@example.com",
+      "phone": "+91 94856 28928",
+      "city": "Chennai",
+      "joined_date": "2026-02-24",
+      "books": [
+        {
+          "book_id": "BK128",
+          "title": "Field Notes",
+          "isbn": "978-93-90128-28-8",
+          "genre": "Poetry",
+          "publication_date": "2026-07-02",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 5,
+          "total_royalty_earned": 200,
+          "royalty_paid": 200,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-03-11",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon US"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH114",
+      "name": "Meera Banerjee",
+      "email": "meera.banerjee@example.com",
+      "phone": "+91 98147 67504",
+      "city": "Indore",
+      "joined_date": "2025-04-02",
+      "books": [
+        {
+          "book_id": "BK129",
+          "title": "The Quiet Room",
+          "isbn": "978-93-90129-29-9",
+          "genre": "Poetry",
+          "publication_date": "2026-11-05",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 31500,
+          "royalty_paid": 31500,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2025-11-25",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon UK",
+            "Flipkart",
+            "Amazon US",
+            "Amazon India",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH115",
+      "name": "Zoya Reddy",
+      "email": "zoya.reddy@example.com",
+      "phone": "+91 94535 93135",
+      "city": "Bhopal",
+      "joined_date": "2025-02-23",
+      "books": [
+        {
+          "book_id": "BK130",
+          "title": "Borrowed Tiger",
+          "isbn": "978-93-90130-30-0",
+          "genre": "Travel",
+          "publication_date": "2025-09-05",
+          "status": "Published & Live",
+          "mrp": 499,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 84000,
+          "royalty_paid": 84000,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-08-17",
+          "print_partner": "In-House",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon India",
+            "Flipkart",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH116",
+      "name": "Isha Naidu",
+      "email": "isha.naidu@example.com",
+      "phone": "+91 95079 60662",
+      "city": "Patna",
+      "joined_date": "2024-05-19",
+      "books": [
+        {
+          "book_id": "BK131",
+          "title": "Broken Road",
+          "isbn": "978-93-90131-31-1",
+          "genre": "Spirituality",
+          "publication_date": "2026-09-22",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 960,
+          "royalty_paid": 720,
+          "royalty_pending": 240,
+          "last_royalty_payout_date": "2026-06-24",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon India"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH117",
+      "name": "Devansh Bhatt",
+      "email": "devansh.bhatt@example.com",
+      "phone": "+91 97889 88974",
+      "city": "Surat",
+      "joined_date": "2025-10-02",
+      "books": [
+        {
+          "book_id": "BK132",
+          "title": "Blue Paper",
+          "isbn": "978-93-90132-32-2",
+          "genre": "Spirituality",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK133",
+          "title": "Velvet Commuters",
+          "isbn": "978-93-90133-33-3",
+          "genre": "Self-Help",
+          "publication_date": "2025-02-22",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 25,
+          "total_royalty_earned": 3000,
+          "royalty_paid": 0,
+          "royalty_pending": 3000,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK134",
+          "title": "Open Hour",
+          "isbn": "978-93-90134-34-4",
+          "genre": "Self-Help",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH118",
+      "name": "Trupti Saxena",
+      "email": "trupti.saxena@example.com",
+      "phone": "+91 92843 65706",
+      "city": "Vadodara",
+      "joined_date": "2024-08-14",
+      "books": [
+        {
+          "book_id": "BK135",
+          "title": "Banyan Season",
+          "isbn": "978-93-90135-35-5",
+          "genre": "Children",
+          "publication_date": "2025-12-18",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 150,
+          "total_royalty_earned": 10500,
+          "royalty_paid": 0,
+          "royalty_pending": 10500,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "Flipkart",
+            "Amazon India",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK136",
+          "title": "Nilgiri Draft",
+          "isbn": "978-93-90136-36-6",
+          "genre": "Fiction",
+          "publication_date": "2025-10-09",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 25,
+          "total_royalty_earned": 1750,
+          "royalty_paid": 0,
+          "royalty_pending": 1750,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Flipkart",
+            "Amazon India",
+            "Amazon UK",
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH119",
+      "name": "Kritika Khan",
+      "email": "kritika.khan@example.com",
+      "phone": "+91 99172 22337",
+      "city": "Coimbatore",
+      "joined_date": "2026-06-14",
+      "books": [
+        {
+          "book_id": "BK137",
+          "title": "Long Market",
+          "isbn": "978-93-90137-37-7",
+          "genre": "Spirituality",
+          "publication_date": "2026-01-30",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 55,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 660,
+          "royalty_paid": 660,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-05-07",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Flipkart",
+            "Amazon US"
+          ]
+        },
+        {
+          "book_id": "BK138",
+          "title": "The Quiet Road",
+          "isbn": "978-93-90138-38-8",
+          "genre": "Academic",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH120",
+      "name": "Imran Kapoor",
+      "email": "imran.kapoor@example.com",
+      "phone": "+91 96755 45985",
+      "city": "Guwahati",
+      "joined_date": "2026-05-15",
+      "books": [
+        {
+          "book_id": "BK139",
+          "title": "Iron Things",
+          "isbn": "978-93-90139-39-9",
+          "genre": "Science",
+          "publication_date": "2026-01-12",
+          "status": "Published & Live",
+          "mrp": 599,
+          "author_royalty_per_copy": 55,
+          "total_copies_sold": 5,
+          "total_royalty_earned": 275,
+          "royalty_paid": 0,
+          "royalty_pending": 275,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon India",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK140",
+          "title": "Long Window",
+          "isbn": "978-93-90140-40-0",
+          "genre": "Children",
+          "publication_date": "2024-10-24",
+          "status": "Published & Live",
+          "mrp": 449,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 25,
+          "total_royalty_earned": 1125,
+          "royalty_paid": 562,
+          "royalty_pending": 563,
+          "last_royalty_payout_date": "2026-11-04",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Amazon US",
+            "Amazon India",
+            "Flipkart",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK141",
+          "title": "The Quiet Harvest",
+          "isbn": "978-93-90141-41-1",
+          "genre": "Spirituality",
+          "publication_date": "2026-02-03",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 35,
+          "total_copies_sold": 450,
+          "total_royalty_earned": 15750,
+          "royalty_paid": 7875,
+          "royalty_pending": 7875,
+          "last_royalty_payout_date": "2026-08-30",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH121",
+      "name": "Ayaan Sethi",
+      "email": "ayaan.sethi@example.com",
+      "phone": "+91 98805 92810",
+      "city": "Thiruvananthapuram",
+      "joined_date": "2026-05-17",
+      "books": [
+        {
+          "book_id": "BK142",
+          "title": "Southern Tree",
+          "isbn": "978-93-90142-42-2",
+          "genre": "Fiction",
+          "publication_date": "2026-10-08",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 21000,
+          "royalty_paid": 0,
+          "royalty_pending": 21000,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon UK",
+            "Amazon US"
+          ]
+        },
+        {
+          "book_id": "BK143",
+          "title": "Nilgiri Commuters",
+          "isbn": "978-93-90143-43-3",
+          "genre": "Romance",
+          "publication_date": "2026-05-27",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 7200,
+          "royalty_paid": 7200,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-08-30",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon UK",
+            "Flipkart",
+            "BookLeaf Store",
+            "Amazon India",
+            "Amazon US"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH122",
+      "name": "Kritika Bhatt",
+      "email": "kritika.bhatt@example.com",
+      "phone": "+91 97334 36704",
+      "city": "Dehradun",
+      "joined_date": "2024-04-18",
+      "books": [
+        {
+          "book_id": "BK144",
+          "title": "Small City",
+          "isbn": "978-93-90144-44-4",
+          "genre": "Travel",
+          "publication_date": "2026-01-11",
+          "status": "Published & Live",
+          "mrp": 449,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 25,
+          "total_royalty_earned": 1125,
+          "royalty_paid": 1125,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2025-09-11",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Amazon India"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH123",
+      "name": "Nikhil Qureshi",
+      "email": "nikhil.qureshi@example.com",
+      "phone": "+91 90593 43681",
+      "city": "Raipur",
+      "joined_date": "2026-05-02",
+      "books": [
+        {
+          "book_id": "BK145",
+          "title": "Monsoon Things",
+          "isbn": "978-93-90145-45-5",
+          "genre": "Fiction",
+          "publication_date": "2024-09-05",
+          "status": "Published & Live",
+          "mrp": 449,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 4800,
+          "royalty_paid": 4800,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-04-16",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Flipkart",
+            "Amazon UK",
+            "Amazon India",
+            "BookLeaf Store",
+            "Amazon US"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH124",
+      "name": "Abhishek Naidu",
+      "email": "abhishek.naidu@example.com",
+      "phone": "+91 93654 17131",
+      "city": "Ranchi",
+      "joined_date": "2024-01-17",
+      "books": [
+        {
+          "book_id": "BK146",
+          "title": "Velvet Harvest",
+          "isbn": "978-93-90146-46-6",
+          "genre": "Self-Help",
+          "publication_date": "2024-10-09",
+          "status": "Published & Live",
+          "mrp": 599,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 40,
+          "total_royalty_earned": 3200,
+          "royalty_paid": 800,
+          "royalty_pending": 2400,
+          "last_royalty_payout_date": "2026-10-15",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Flipkart",
+            "Amazon India",
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH125",
+      "name": "Divya Bose",
+      "email": "divya.bose@example.com",
+      "phone": "+91 96033 45467",
+      "city": "Bhubaneswar",
+      "joined_date": "2026-02-08",
+      "books": [
+        {
+          "book_id": "BK147",
+          "title": "Banyan Paper",
+          "isbn": "978-93-90147-47-7",
+          "genre": "Business",
+          "publication_date": "2025-02-03",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 35,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 2100,
+          "royalty_paid": 2100,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-10-31",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Flipkart",
+            "Amazon India",
+            "Amazon US",
+            "BookLeaf Store",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK148",
+          "title": "Monsoon Island",
+          "isbn": "978-93-90148-48-8",
+          "genre": "Thriller",
+          "publication_date": "2026-03-05",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 35,
+          "total_copies_sold": 450,
+          "total_royalty_earned": 15750,
+          "royalty_paid": 0,
+          "royalty_pending": 15750,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Amazon US",
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK149",
+          "title": "Paper Island",
+          "isbn": "978-93-90149-49-9",
+          "genre": "Children",
+          "publication_date": "2025-02-03",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 90,
+          "total_royalty_earned": 2700,
+          "royalty_paid": 2025,
+          "royalty_pending": 675,
+          "last_royalty_payout_date": "2026-09-11",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Flipkart",
+            "Amazon India",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH126",
+      "name": "Gaurav Khan",
+      "email": "gaurav.khan@example.com",
+      "phone": "+91 92999 10656",
+      "city": "Meerut",
+      "joined_date": "2023-05-29",
+      "books": [
+        {
+          "book_id": "BK150",
+          "title": "Northern Commuters",
+          "isbn": "978-93-90150-50-0",
+          "genre": "Thriller",
+          "publication_date": "2026-05-27",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 55,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": []
+        },
+        {
+          "book_id": "BK151",
+          "title": "Velvet Things",
+          "isbn": "978-93-90151-51-1",
+          "genre": "Children",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH127",
+      "name": "Tejas Gupta",
+      "email": "tejas.gupta@example.com",
+      "phone": "+91 92969 26017",
+      "city": "Agra",
+      "joined_date": "2025-04-18",
+      "books": [
+        {
+          "book_id": "BK152",
+          "title": "Southern Signal",
+          "isbn": "978-93-90152-52-2",
+          "genre": "Spirituality",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK153",
+          "title": "Long Things",
+          "isbn": "978-93-90153-53-3",
+          "genre": "Thriller",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH128",
+      "name": "Chirag Bhatt",
+      "email": "chirag.bhatt@example.com",
+      "phone": "+91 99397 97852",
+      "city": "Varanasi",
+      "joined_date": "2026-02-10",
+      "books": [
+        {
+          "book_id": "BK154",
+          "title": "Banyan River",
+          "isbn": "978-93-90154-54-4",
+          "genre": "Romance",
+          "publication_date": "2024-07-11",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 150,
+          "total_royalty_earned": 4500,
+          "royalty_paid": 4500,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-03-15",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Amazon India",
+            "Amazon US",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK155",
+          "title": "Broken Letter",
+          "isbn": "978-93-90155-55-5",
+          "genre": "Thriller",
+          "publication_date": "2025-03-10",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 600,
+          "royalty_paid": 0,
+          "royalty_pending": 600,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH129",
+      "name": "Jyoti Saxena",
+      "email": "jyoti.saxena@example.com",
+      "phone": "+91 92595 35004",
+      "city": "Jodhpur",
+      "joined_date": "2026-05-28",
+      "books": [
+        {
+          "book_id": "BK156",
+          "title": "Silent Island",
+          "isbn": "978-93-90156-56-6",
+          "genre": "Academic",
+          "publication_date": "2024-08-15",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": []
+        },
+        {
+          "book_id": "BK157",
+          "title": "Golden Things",
+          "isbn": "978-93-90157-57-7",
+          "genre": "Children",
+          "publication_date": "2026-07-08",
+          "status": "Published & Live",
+          "mrp": 499,
+          "author_royalty_per_copy": 35,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 420,
+          "royalty_paid": 420,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2025-09-23",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon India",
+            "Amazon US",
+            "BookLeaf Store",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK158",
+          "title": "Unfinished Tree",
+          "isbn": "978-93-90158-58-8",
+          "genre": "Memoir",
+          "publication_date": "2024-07-16",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 540,
+          "royalty_paid": 135,
+          "royalty_pending": 405,
+          "last_royalty_payout_date": "2026-04-06",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon US",
+            "BookLeaf Store",
+            "Amazon India",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH130",
+      "name": "Meera Chauhan",
+      "email": "meera.chauhan@example.com",
+      "phone": "+91 96204 22865",
+      "city": "Kozhikode",
+      "joined_date": "2026-05-14",
+      "books": [
+        {
+          "book_id": "BK159",
+          "title": "Borrowed Harvest",
+          "isbn": "978-93-90159-59-9",
+          "genre": "Children",
+          "publication_date": "2025-10-31",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 150,
+          "total_royalty_earned": 6000,
+          "royalty_paid": 6000,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-05-26",
+          "print_partner": "In-House",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon US",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK160",
+          "title": "Small Bridge",
+          "isbn": "978-93-90160-60-0",
+          "genre": "Fiction",
+          "publication_date": "2025-02-21",
+          "status": "Published & Live",
+          "mrp": 499,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 5,
+          "total_royalty_earned": 450,
+          "royalty_paid": 0,
+          "royalty_pending": 450,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon India",
+            "Amazon US",
+            "BookLeaf Store",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK161",
+          "title": "Unfinished Draft",
+          "isbn": "978-93-90161-61-1",
+          "genre": "Non-Fiction",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 55,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH131",
+      "name": "Omkar Singh",
+      "email": "omkar.singh@example.com",
+      "phone": "+91 95806 37799",
+      "city": "Mumbai",
+      "joined_date": "2026-05-29",
+      "books": [
+        {
+          "book_id": "BK162",
+          "title": "Southern Hour",
+          "isbn": "978-93-90162-62-2",
+          "genre": "Travel",
+          "publication_date": "2026-02-22",
+          "status": "Published & Live",
+          "mrp": 599,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": []
+        },
+        {
+          "book_id": "BK163",
+          "title": "Small Market",
+          "isbn": "978-93-90163-63-3",
+          "genre": "Biography",
+          "publication_date": "2025-06-27",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 840,
+          "royalty_paid": 420,
+          "royalty_pending": 420,
+          "last_royalty_payout_date": "2025-09-01",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Flipkart",
+            "Amazon UK",
+            "Amazon US",
+            "BookLeaf Store",
+            "Amazon India"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH132",
+      "name": "Nikhil Bhatt",
+      "email": "nikhil.bhatt@example.com",
+      "phone": "+91 93086 97761",
+      "city": "Delhi",
+      "joined_date": "2025-03-16",
+      "books": [
+        {
+          "book_id": "BK164",
+          "title": "Field Arithmetic",
+          "isbn": "978-93-90164-64-4",
+          "genre": "Memoir",
+          "publication_date": "2025-04-26",
+          "status": "Published & Live",
+          "mrp": 599,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 120,
+          "total_royalty_earned": 6000,
+          "royalty_paid": 6000,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-09-22",
+          "print_partner": "In-House",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon India",
+            "Flipkart",
+            "Amazon US",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK165",
+          "title": "Monsoon Tiger",
+          "isbn": "978-93-90165-65-5",
+          "genre": "History",
+          "publication_date": "2025-01-18",
+          "status": "Published & Live",
+          "mrp": 449,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 42000,
+          "royalty_paid": 42000,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-04-08",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon UK",
+            "Flipkart",
+            "Amazon US",
+            "Amazon India",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK166",
+          "title": "Golden City",
+          "isbn": "978-93-90166-66-6",
+          "genre": "Spirituality",
+          "publication_date": "2024-12-06",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 25,
+          "total_royalty_earned": 750,
+          "royalty_paid": 0,
+          "royalty_pending": 750,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK167",
+          "title": "Blue Season",
+          "isbn": "978-93-90167-67-7",
+          "genre": "Memoir",
+          "publication_date": "2026-03-30",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 3600,
+          "royalty_paid": 900,
+          "royalty_pending": 2700,
+          "last_royalty_payout_date": "2025-11-17",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH133",
+      "name": "Tanvi Chopra",
+      "email": "tanvi.chopra@example.com",
+      "phone": "+91 93230 59256",
+      "city": "Hyderabad",
+      "joined_date": "2024-04-13",
+      "books": [
+        {
+          "book_id": "BK168",
+          "title": "Monsoon Room",
+          "isbn": "978-93-90168-68-8",
+          "genre": "Poetry",
+          "publication_date": "2025-07-26",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 90,
+          "total_royalty_earned": 6300,
+          "royalty_paid": 0,
+          "royalty_pending": 6300,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon India"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH134",
+      "name": "Sonal Mishra",
+      "email": "sonal.mishra@example.com",
+      "phone": "+91 98229 57863",
+      "city": "Pune",
+      "joined_date": "2026-09-22",
+      "books": [
+        {
+          "book_id": "BK169",
+          "title": "Distant Room",
+          "isbn": "978-93-90169-69-9",
+          "genre": "Biography",
+          "publication_date": "2026-08-04",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 35,
+          "total_copies_sold": 40,
+          "total_royalty_earned": 1400,
+          "royalty_paid": 1400,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-05-20",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon India",
+            "Flipkart",
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK170",
+          "title": "Last Market",
+          "isbn": "978-93-90170-70-0",
+          "genre": "Fiction",
+          "publication_date": "2026-08-14",
+          "status": "Published & Live",
+          "mrp": 199,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 4800,
+          "royalty_paid": 0,
+          "royalty_pending": 4800,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH135",
+      "name": "Divya Gupta",
+      "email": "divya.gupta@example.com",
+      "phone": "+91 93408 60531",
+      "city": "Kochi",
+      "joined_date": "2023-11-16",
+      "books": [
+        {
+          "book_id": "BK171",
+          "title": "Southern Commuters",
+          "isbn": "978-93-90171-71-1",
+          "genre": "Academic",
+          "publication_date": "2024-12-07",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 120,
+          "total_royalty_earned": 7200,
+          "royalty_paid": 3600,
+          "royalty_pending": 3600,
+          "last_royalty_payout_date": "2025-12-25",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH136",
+      "name": "Gaurav Verma",
+      "email": "gaurav.verma@example.com",
+      "phone": "+91 96011 46678",
+      "city": "Chandigarh",
+      "joined_date": "2024-04-26",
+      "books": [
+        {
+          "book_id": "BK172",
+          "title": "The Quiet House",
+          "isbn": "978-93-90172-72-2",
+          "genre": "Travel",
+          "publication_date": "2026-07-22",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 150,
+          "total_royalty_earned": 4500,
+          "royalty_paid": 2250,
+          "royalty_pending": 2250,
+          "last_royalty_payout_date": "2026-10-02",
+          "print_partner": "Repro India",
+          "available_on": [
+            "BookLeaf Store",
+            "Flipkart",
+            "Amazon US",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH137",
+      "name": "Rohit Agarwal",
+      "email": "rohit.agarwal@example.com",
+      "phone": "+91 90717 48396",
+      "city": "Bangalore",
+      "joined_date": "2025-06-02",
+      "books": [
+        {
+          "book_id": "BK173",
+          "title": "Distant Tree",
+          "isbn": "978-93-90173-73-3",
+          "genre": "Business",
+          "publication_date": "2025-09-14",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 49000,
+          "royalty_paid": 49000,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-10-21",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Amazon India",
+            "Amazon US",
+            "BookLeaf Store",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK174",
+          "title": "Long Notes",
+          "isbn": "978-93-90174-74-4",
+          "genre": "Thriller",
+          "publication_date": "2026-09-01",
+          "status": "Published & Live",
+          "mrp": 449,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 3000,
+          "royalty_paid": 3000,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-10-29",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon US"
+          ]
+        },
+        {
+          "book_id": "BK175",
+          "title": "Unfinished River",
+          "isbn": "978-93-90175-75-5",
+          "genre": "Academic",
+          "publication_date": "2026-01-15",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 150,
+          "total_royalty_earned": 4500,
+          "royalty_paid": 4500,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-03-22",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK176",
+          "title": "Southern Paper",
+          "isbn": "978-93-90176-76-6",
+          "genre": "Self-Help",
+          "publication_date": "2025-10-15",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 450,
+          "total_royalty_earned": 13500,
+          "royalty_paid": 13500,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2025-11-06",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon India",
+            "BookLeaf Store",
+            "Amazon US"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH138",
+      "name": "Nikhil Singh",
+      "email": "nikhil.singh@example.com",
+      "phone": "+91 90608 16944",
+      "city": "Lucknow",
+      "joined_date": "2026-01-11",
+      "books": [
+        {
+          "book_id": "BK177",
+          "title": "Northern Road",
+          "isbn": "978-93-90177-77-7",
+          "genre": "Academic",
+          "publication_date": "2025-08-24",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 840,
+          "royalty_paid": 630,
+          "royalty_pending": 210,
+          "last_royalty_payout_date": "2025-10-05",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon US"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH139",
+      "name": "Imran Naidu",
+      "email": "imran.naidu@example.com",
+      "phone": "+91 90686 71083",
+      "city": "Nagpur",
+      "joined_date": "2024-07-22",
+      "books": [
+        {
+          "book_id": "BK178",
+          "title": "Nilgiri Harvest",
+          "isbn": "978-93-90178-78-8",
+          "genre": "Science",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK179",
+          "title": "Banyan Arithmetic",
+          "isbn": "978-93-90179-79-9",
+          "genre": "Business",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 55,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK180",
+          "title": "Blue Market",
+          "isbn": "978-93-90180-80-0",
+          "genre": "Biography",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK181",
+          "title": "Paper Hour",
+          "isbn": "978-93-90181-81-1",
+          "genre": "Spirituality",
+          "publication_date": "2024-07-14",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 90,
+          "total_royalty_earned": 7200,
+          "royalty_paid": 0,
+          "royalty_pending": 7200,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Flipkart"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH140",
+      "name": "Shreya Iyer",
+      "email": "shreya.iyer@example.com",
+      "phone": "+91 96421 97284",
+      "city": "Kolkata",
+      "joined_date": "2024-06-13",
+      "books": [
+        {
+          "book_id": "BK182",
+          "title": "Small Things",
+          "isbn": "978-93-90182-82-2",
+          "genre": "Poetry",
+          "publication_date": "2025-01-26",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 90,
+          "total_royalty_earned": 7200,
+          "royalty_paid": 0,
+          "royalty_pending": 7200,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH141",
+      "name": "Ankita Rathore",
+      "email": "ankita.rathore@example.com",
+      "phone": "+91 91435 73906",
+      "city": "Jaipur",
+      "joined_date": "2023-08-29",
+      "books": [
+        {
+          "book_id": "BK183",
+          "title": "Small Room",
+          "isbn": "978-93-90183-83-3",
+          "genre": "Academic",
+          "publication_date": "2025-05-20",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 25,
+          "total_royalty_earned": 1000,
+          "royalty_paid": 750,
+          "royalty_pending": 250,
+          "last_royalty_payout_date": "2026-08-06",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Flipkart",
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK184",
+          "title": "Southern River",
+          "isbn": "978-93-90184-84-4",
+          "genre": "Memoir",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK185",
+          "title": "Unfinished Garden",
+          "isbn": "978-93-90185-85-5",
+          "genre": "Poetry",
+          "publication_date": "2025-03-21",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 55,
+          "total_copies_sold": 120,
+          "total_royalty_earned": 6600,
+          "royalty_paid": 3300,
+          "royalty_pending": 3300,
+          "last_royalty_payout_date": "2026-03-08",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon UK",
+            "Amazon US",
+            "Amazon India"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH142",
+      "name": "Anjali Qureshi",
+      "email": "anjali.qureshi@example.com",
+      "phone": "+91 99794 41801",
+      "city": "Ahmedabad",
+      "joined_date": "2026-03-18",
+      "books": [
+        {
+          "book_id": "BK186",
+          "title": "Distant Market",
+          "isbn": "978-93-90186-86-6",
+          "genre": "History",
+          "publication_date": "2025-05-24",
+          "status": "Published & Live",
+          "mrp": 499,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": []
+        },
+        {
+          "book_id": "BK187",
+          "title": "Salt Nights",
+          "isbn": "978-93-90187-87-7",
+          "genre": "Academic",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK188",
+          "title": "Velvet Arithmetic",
+          "isbn": "978-93-90188-88-8",
+          "genre": "Romance",
+          "publication_date": "2026-05-31",
+          "status": "Published & Live",
+          "mrp": 449,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 7200,
+          "royalty_paid": 7200,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-09-05",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Flipkart",
+            "Amazon UK",
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK189",
+          "title": "Northern Garden",
+          "isbn": "978-93-90189-89-9",
+          "genre": "Biography",
+          "publication_date": "2024-08-14",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 1440,
+          "royalty_paid": 0,
+          "royalty_pending": 1440,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon India",
+            "Flipkart",
+            "Amazon US"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH143",
+      "name": "Swati Shetty",
+      "email": "swati.shetty@example.com",
+      "phone": "+91 90203 31731",
+      "city": "Chennai",
+      "joined_date": "2025-09-07",
+      "books": [
+        {
+          "book_id": "BK190",
+          "title": "Long Season",
+          "isbn": "978-93-90190-90-0",
+          "genre": "Thriller",
+          "publication_date": "2024-11-21",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 90,
+          "total_royalty_earned": 2700,
+          "royalty_paid": 675,
+          "royalty_pending": 2025,
+          "last_royalty_payout_date": "2026-09-24",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Flipkart",
+            "Amazon UK",
+            "Amazon US"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH144",
+      "name": "Rohit Rathore",
+      "email": "rohit.rathore@example.com",
+      "phone": "+91 91435 91377",
+      "city": "Indore",
+      "joined_date": "2023-05-19",
+      "books": [
+        {
+          "book_id": "BK191",
+          "title": "Paper Notes",
+          "isbn": "978-93-90191-91-1",
+          "genre": "Romance",
+          "publication_date": "2025-04-18",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 55,
+          "total_copies_sold": 5,
+          "total_royalty_earned": 275,
+          "royalty_paid": 275,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-11-04",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon US",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK192",
+          "title": "Open Draft",
+          "isbn": "978-93-90192-92-2",
+          "genre": "Business",
+          "publication_date": "2026-02-04",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 35000,
+          "royalty_paid": 0,
+          "royalty_pending": 35000,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon US",
+            "BookLeaf Store",
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK193",
+          "title": "Monsoon Nights",
+          "isbn": "978-93-90193-93-3",
+          "genre": "Thriller",
+          "publication_date": "2026-07-02",
+          "status": "Published & Live",
+          "mrp": 499,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 300,
+          "total_royalty_earned": 27000,
+          "royalty_paid": 0,
+          "royalty_pending": 27000,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon India",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH145",
+      "name": "Rahul Mishra",
+      "email": "rahul.mishra@example.com",
+      "phone": "+91 94850 12781",
+      "city": "Bhopal",
+      "joined_date": "2024-10-21",
+      "books": [
+        {
+          "book_id": "BK194",
+          "title": "Nilgiri Hour",
+          "isbn": "978-93-90194-94-4",
+          "genre": "Academic",
+          "publication_date": "2025-08-09",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 35,
+          "total_copies_sold": 40,
+          "total_royalty_earned": 1400,
+          "royalty_paid": 0,
+          "royalty_pending": 1400,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon US",
+            "Flipkart",
+            "BookLeaf Store",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH146",
+      "name": "Trupti Chauhan",
+      "email": "trupti.chauhan@example.com",
+      "phone": "+91 95513 16350",
+      "city": "Patna",
+      "joined_date": "2023-09-04",
+      "books": [
+        {
+          "book_id": "BK195",
+          "title": "Field Tree",
+          "isbn": "978-93-90195-95-5",
+          "genre": "Biography",
+          "publication_date": "2025-09-19",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 200,
+          "total_royalty_earned": 18000,
+          "royalty_paid": 0,
+          "royalty_pending": 18000,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon India",
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH147",
+      "name": "Omkar Shetty",
+      "email": "omkar.shetty@example.com",
+      "phone": "+91 96960 89824",
+      "city": "Surat",
+      "joined_date": "2024-01-27",
+      "books": [
+        {
+          "book_id": "BK196",
+          "title": "The Quiet Things",
+          "isbn": "978-93-90196-96-6",
+          "genre": "Fiction",
+          "publication_date": "2026-10-29",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 150,
+          "total_royalty_earned": 12000,
+          "royalty_paid": 3000,
+          "royalty_pending": 9000,
+          "last_royalty_payout_date": "2026-11-05",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon India",
+            "Amazon US",
+            "Flipkart",
+            "Amazon UK",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK197",
+          "title": "Small Nights",
+          "isbn": "978-93-90197-97-7",
+          "genre": "Academic",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH148",
+      "name": "Lavanya Qureshi",
+      "email": "lavanya.qureshi@example.com",
+      "phone": "+91 97524 46352",
+      "city": "Vadodara",
+      "joined_date": "2024-11-01",
+      "books": [
+        {
+          "book_id": "BK198",
+          "title": "Blue Room",
+          "isbn": "978-93-90198-98-8",
+          "genre": "Fiction",
+          "publication_date": "2025-08-23",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 300,
+          "total_royalty_earned": 24000,
+          "royalty_paid": 6000,
+          "royalty_pending": 18000,
+          "last_royalty_payout_date": "2026-01-13",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon UK",
+            "Amazon India",
+            "Flipkart"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH149",
+      "name": "Ankita Pillai",
+      "email": "ankita.pillai@example.com",
+      "phone": "+91 98478 17313",
+      "city": "Coimbatore",
+      "joined_date": "2023-10-07",
+      "books": [
+        {
+          "book_id": "BK199",
+          "title": "Velvet Road",
+          "isbn": "978-93-90199-99-9",
+          "genre": "Business",
+          "publication_date": "2025-01-07",
+          "status": "Published & Live",
+          "mrp": 499,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 450,
+          "total_royalty_earned": 20250,
+          "royalty_paid": 5062,
+          "royalty_pending": 15188,
+          "last_royalty_payout_date": "2026-04-17",
+          "print_partner": "In-House",
+          "available_on": [
+            "Flipkart",
+            "Amazon India",
+            "Amazon UK",
+            "BookLeaf Store",
+            "Amazon US"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH150",
+      "name": "Vikram Chauhan",
+      "email": "vikram.chauhan@example.com",
+      "phone": "+91 91089 32187",
+      "city": "Guwahati",
+      "joined_date": "2024-11-04",
+      "books": [
+        {
+          "book_id": "BK200",
+          "title": "Velvet Letter",
+          "isbn": "978-93-90200-00-0",
+          "genre": "Children",
+          "publication_date": "2026-04-08",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 40,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 2400,
+          "royalty_paid": 2400,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-11-25",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK201",
+          "title": "Unfinished Island",
+          "isbn": "978-93-90201-01-1",
+          "genre": "Self-Help",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK202",
+          "title": "Broken Commuters",
+          "isbn": "978-93-90202-02-2",
+          "genre": "Children",
+          "publication_date": "2026-01-03",
+          "status": "Published & Live",
+          "mrp": 599,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH151",
+      "name": "Aakash Rathore",
+      "email": "aakash.rathore@example.com",
+      "phone": "+91 91761 32497",
+      "city": "Thiruvananthapuram",
+      "joined_date": "2024-06-09",
+      "books": [
+        {
+          "book_id": "BK203",
+          "title": "Long Garden",
+          "isbn": "978-93-90203-03-3",
+          "genre": "Romance",
+          "publication_date": "2025-06-02",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 40,
+          "total_royalty_earned": 3600,
+          "royalty_paid": 3600,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-09-27",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon India",
+            "Amazon UK",
+            "BookLeaf Store",
+            "Flipkart"
+          ]
+        },
+        {
+          "book_id": "BK204",
+          "title": "Nilgiri Ledger",
+          "isbn": "978-93-90204-04-4",
+          "genre": "Non-Fiction",
+          "publication_date": "2026-05-22",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 90,
+          "total_royalty_earned": 6300,
+          "royalty_paid": 6300,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-06-18",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon UK",
+            "Amazon India",
+            "Amazon US",
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH152",
+      "name": "Nidhi Mishra",
+      "email": "nidhi.mishra@example.com",
+      "phone": "+91 96895 54600",
+      "city": "Dehradun",
+      "joined_date": "2023-06-01",
+      "books": [
+        {
+          "book_id": "BK205",
+          "title": "Monsoon Season",
+          "isbn": "978-93-90205-05-5",
+          "genre": "Non-Fiction",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK206",
+          "title": "Second Tree",
+          "isbn": "978-93-90206-06-6",
+          "genre": "Science",
+          "publication_date": "2025-12-22",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 4200,
+          "royalty_paid": 0,
+          "royalty_pending": 4200,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Flipkart",
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK207",
+          "title": "Iron Island",
+          "isbn": "978-93-90207-07-7",
+          "genre": "Non-Fiction",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 55,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH153",
+      "name": "Sameer Chopra",
+      "email": "sameer.chopra@example.com",
+      "phone": "+91 92237 55151",
+      "city": "Raipur",
+      "joined_date": "2024-08-19",
+      "books": [
+        {
+          "book_id": "BK208",
+          "title": "Iron Harvest",
+          "isbn": "978-93-90208-08-8",
+          "genre": "Science",
+          "publication_date": "2025-09-15",
+          "status": "Published & Live",
+          "mrp": 199,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 360,
+          "royalty_paid": 360,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-05-16",
+          "print_partner": "In-House",
+          "available_on": [
+            "BookLeaf Store"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH154",
+      "name": "Manish Gupta",
+      "email": "manish.gupta@example.com",
+      "phone": "+91 94265 85638",
+      "city": "Ranchi",
+      "joined_date": "2025-01-22",
+      "books": [
+        {
+          "book_id": "BK209",
+          "title": "Small Window",
+          "isbn": "978-93-90209-09-9",
+          "genre": "Spirituality",
+          "publication_date": "2026-09-12",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 45,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 540,
+          "royalty_paid": 0,
+          "royalty_pending": 540,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon UK",
+            "Amazon US",
+            "Amazon India"
+          ]
+        },
+        {
+          "book_id": "BK210",
+          "title": "Silent Garden",
+          "isbn": "978-93-90210-10-0",
+          "genre": "Non-Fiction",
+          "publication_date": "2024-07-17",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "In-House",
+          "available_on": []
+        },
+        {
+          "book_id": "BK211",
+          "title": "The Quiet Ledger",
+          "isbn": "978-93-90211-11-1",
+          "genre": "Academic",
+          "publication_date": "2024-10-08",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 1440,
+          "royalty_paid": 1440,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-03-19",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon US",
+            "Flipkart",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK212",
+          "title": "Monsoon River",
+          "isbn": "978-93-90212-12-2",
+          "genre": "Memoir",
+          "publication_date": "2026-02-01",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 50,
+          "total_copies_sold": 25,
+          "total_royalty_earned": 1250,
+          "royalty_paid": 1250,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2025-11-10",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon India",
+            "Flipkart",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH155",
+      "name": "Aakash Mishra",
+      "email": "aakash.mishra@example.com",
+      "phone": "+91 92795 84206",
+      "city": "Bhubaneswar",
+      "joined_date": "2023-06-04",
+      "books": [
+        {
+          "book_id": "BK213",
+          "title": "Blue Garden",
+          "isbn": "978-93-90213-13-3",
+          "genre": "Self-Help",
+          "publication_date": "2024-10-30",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": "Repro India",
+          "available_on": []
+        },
+        {
+          "book_id": "BK214",
+          "title": "Golden Room",
+          "isbn": "978-93-90214-14-4",
+          "genre": "Biography",
+          "publication_date": "2026-03-31",
+          "status": "Published & Live",
+          "mrp": 399,
+          "author_royalty_per_copy": 30,
+          "total_copies_sold": 40,
+          "total_royalty_earned": 1200,
+          "royalty_paid": 600,
+          "royalty_pending": 600,
+          "last_royalty_payout_date": "2025-12-23",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH156",
+      "name": "Chirag Bhatt",
+      "email": "chirag.bhatt@example.com",
+      "phone": "+91 91694 91771",
+      "city": "Meerut",
+      "joined_date": "2023-12-31",
+      "books": [
+        {
+          "book_id": "BK215",
+          "title": "Golden Season",
+          "isbn": "978-93-90215-15-5",
+          "genre": "Biography",
+          "publication_date": "2024-08-02",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 63000,
+          "royalty_paid": 63000,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-02-18",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "BookLeaf Store",
+            "Amazon US",
+            "Flipkart",
+            "Amazon UK"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH157",
+      "name": "Bhavesh Joshi",
+      "email": "bhavesh.joshi@example.com",
+      "phone": "+91 92033 52624",
+      "city": "Agra",
+      "joined_date": "2024-02-12",
+      "books": [
+        {
+          "book_id": "BK216",
+          "title": "Field Commuters",
+          "isbn": "978-93-90216-16-6",
+          "genre": "History",
+          "publication_date": "2026-11-05",
+          "status": "Published & Live",
+          "mrp": 249,
+          "author_royalty_per_copy": 120,
+          "total_copies_sold": 300,
+          "total_royalty_earned": 36000,
+          "royalty_paid": 0,
+          "royalty_pending": 36000,
+          "last_royalty_payout_date": null,
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon UK",
+            "Amazon US"
+          ]
+        },
+        {
+          "book_id": "BK217",
+          "title": "Velvet Ledger",
+          "isbn": "978-93-90217-17-7",
+          "genre": "Non-Fiction",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK218",
+          "title": "Blue Road",
+          "isbn": "978-93-90218-18-8",
+          "genre": "History",
+          "publication_date": "2026-01-21",
+          "status": "Published & Live",
+          "mrp": 349,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 60,
+          "total_royalty_earned": 3600,
+          "royalty_paid": 2700,
+          "royalty_pending": 900,
+          "last_royalty_payout_date": "2026-02-19",
+          "print_partner": "Repro India",
+          "available_on": [
+            "Amazon US",
+            "BookLeaf Store",
+            "Flipkart",
+            "Amazon India",
+            "Amazon UK"
+          ]
+        },
+        {
+          "book_id": "BK219",
+          "title": "Last Draft",
+          "isbn": "978-93-90219-19-9",
+          "genre": "Thriller",
+          "publication_date": "2024-08-12",
+          "status": "Published & Live",
+          "mrp": 899,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 700,
+          "total_royalty_earned": 42000,
+          "royalty_paid": 31500,
+          "royalty_pending": 10500,
+          "last_royalty_payout_date": "2026-05-24",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon India",
+            "Flipkart"
+          ]
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH158",
+      "name": "Arjun Kulkarni",
+      "email": "arjun.kulkarni@example.com",
+      "phone": "+91 93802 73953",
+      "city": "Varanasi",
+      "joined_date": "2025-08-18",
+      "books": [
+        {
+          "book_id": "BK220",
+          "title": "Field Ledger",
+          "isbn": "978-93-90220-20-0",
+          "genre": "History",
+          "publication_date": "2026-01-13",
+          "status": "Published & Live",
+          "mrp": 299,
+          "author_royalty_per_copy": 90,
+          "total_copies_sold": 25,
+          "total_royalty_earned": 2250,
+          "royalty_paid": 2250,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": "2026-04-13",
+          "print_partner": "In-House",
+          "available_on": [
+            "Amazon UK",
+            "Flipkart",
+            "Amazon US"
+          ]
+        },
+        {
+          "book_id": "BK221",
+          "title": "Golden Road",
+          "isbn": "978-93-90221-21-1",
+          "genre": "Romance",
+          "publication_date": null,
+          "status": "In Production - Cover Design",
+          "mrp": null,
+          "author_royalty_per_copy": 60,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    },
+    {
+      "author_id": "AUTH159",
+      "name": "Preeti Rathore",
+      "email": "preeti.rathore@example.com",
+      "phone": "+91 96435 39041",
+      "city": "Jodhpur",
+      "joined_date": "2023-12-10",
+      "books": []
+    },
+    {
+      "author_id": "AUTH160",
+      "name": "Varun Reddy",
+      "email": "varun.reddy@example.com",
+      "phone": "+91 95515 59307",
+      "city": "Kozhikode",
+      "joined_date": "2023-04-28",
+      "books": [
+        {
+          "book_id": "BK222",
+          "title": "Small Tree",
+          "isbn": "978-93-90222-22-2",
+          "genre": "Self-Help",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        },
+        {
+          "book_id": "BK223",
+          "title": "Northern River",
+          "isbn": "978-93-90223-23-3",
+          "genre": "Children",
+          "publication_date": "2026-02-16",
+          "status": "Published & Live",
+          "mrp": 699,
+          "author_royalty_per_copy": 80,
+          "total_copies_sold": 12,
+          "total_royalty_earned": 960,
+          "royalty_paid": 720,
+          "royalty_pending": 240,
+          "last_royalty_payout_date": "2025-08-16",
+          "print_partner": "Epitome Books",
+          "available_on": [
+            "Amazon UK",
+            "BookLeaf Store"
+          ]
+        },
+        {
+          "book_id": "BK224",
+          "title": "Hidden Season",
+          "isbn": "978-93-90224-24-4",
+          "genre": "Romance",
+          "publication_date": null,
+          "status": "In Production - Typesetting",
+          "mrp": null,
+          "author_royalty_per_copy": 70,
+          "total_copies_sold": 0,
+          "total_royalty_earned": 0,
+          "royalty_paid": 0,
+          "royalty_pending": 0,
+          "last_royalty_payout_date": null,
+          "print_partner": null,
+          "available_on": []
+        }
+      ]
+    }
+  ]
+}

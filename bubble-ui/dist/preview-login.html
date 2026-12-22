@@ -1,0 +1,771 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>BookLeaf login preview</title></head><body><textarea data-bl="me" hidden></textarea>
+<textarea data-bl="authors" hidden></textarea>
+<textarea data-bl="books" hidden></textarea>
+<textarea data-bl="payouts" hidden></textarea>
+<textarea data-bl="logs" hidden></textarea>
+<style>/* BookLeaf Royalty Portal: one stylesheet for every page. Brand colours from bookleafpub.com. */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
+
+:root {
+  --ink: #2a2024;          /* nav and dark panels: BookLeaf charcoal, warmed */
+  --coral: #f16876;        /* BookLeaf accent */
+  --coral-text: #c63d4f;   /* coral dark enough for text on white (4.9:1) */
+  --cream: #fdf1e5;        /* BookLeaf warm background */
+  --paper: #fffaf7;
+  --text: #2f2e2e;
+  --muted: #6b6464;
+  --line: #efe4de;
+  --paid: #1d7a45;  --paid-bg: #e5f4ea;
+  --pend: #8a5a00;  --pend-bg: #fff1cf;
+  --over: #b42339;  --over-bg: #fde6e9;
+  --np: #5f5a58;    --np-bg: #f0ecea;
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+#bl-root { position: fixed; inset: 0; z-index: 50; overflow: auto; background: linear-gradient(180deg, #fff6f2 0, var(--paper) 420px); color: var(--text); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+#bl-root *, #bl-root *::before, #bl-root *::after { box-sizing: border-box; }
+:where(#bl-root) :where(button, input, select) { font: inherit; color: inherit; }
+#bl-root :focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.bl-num { font-variant-numeric: tabular-nums; }
+
+/* Logo: the BookLeaf mark (coral square, white stroke) and wordmark */
+.bl-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.bl-mark { width: 30px; height: 30px; background: var(--coral); display: grid; place-items: center; flex: none; }
+.bl-mark::after { content: ''; width: 2px; height: 15px; background: #fff; transform: rotate(22deg); border-radius: 1px; }
+.bl-word { font-weight: 300; font-size: 17px; line-height: 1.05; letter-spacing: .01em; }
+.bl-word small { display: block; font-size: 17px; }
+
+/* Top navigation */
+.bl-nav { position: sticky; top: 0; z-index: 5; background: var(--ink); color: #fff; }
+.bl-nav-in { max-width: 1240px; margin: 0 auto; padding: 10px 28px; display: flex; align-items: center; gap: 28px; }
+.bl-tabs { display: flex; gap: 6px; flex: 1; }
+.bl-tab { padding: 7px 16px; border-radius: 999px; color: rgba(255,255,255,.78); text-decoration: none; font-weight: 500; border: 0; background: none; cursor: pointer; }
+.bl-tab:hover { color: #fff; background: rgba(255,255,255,.08); }
+.bl-tab[aria-current] { background: #fff; color: var(--ink); }
+.bl-user { display: flex; align-items: center; gap: 12px; }
+.bl-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; }
+.bl-link-btn { background: none; border: 1px solid rgba(255,255,255,.28); color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.bl-link-btn:hover { background: rgba(255,255,255,.1); }
+
+.bl-page { max-width: 1240px; margin: 0 auto; padding: 28px 28px 64px; display: grid; gap: 22px; }
+
+/* Hero */
+.bl-hero { background: linear-gradient(120deg, var(--cream) 0%, #fde3e3 100%); border-radius: 22px; padding: 36px 40px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.bl-hello { font: 600 clamp(34px, 4vw, 48px)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 12px; color: var(--ink); }
+.bl-lede { font-size: 18px; line-height: 1.55; max-width: 60ch; margin: 0; }
+.bl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.bl-chip { background: rgba(255,255,255,.75); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; font-weight: 500; }
+
+/* Donut */
+.bl-donut { display: flex; align-items: center; gap: 20px; }
+.bl-donut svg { width: 150px; height: 150px; flex: none; }
+.bl-legend { display: grid; gap: 8px; font-size: 14px; }
+.bl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+
+/* Cards and KPIs */
+.bl-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.bl-card-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.bl-card-h h2 { font-size: 17px; font-weight: 600; margin: 0; }
+.bl-sub { color: var(--muted); font-size: 13.5px; }
+.bl-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.bl-kpi { padding: 22px 24px; position: relative; }
+.bl-kpi + .bl-kpi { border-left: 1px solid var(--line); }
+.bl-kpi::before { content: ''; position: absolute; top: -1px; left: 24px; width: 40px; height: 4px; border-radius: 0 0 4px 4px; background: var(--kpi, var(--coral)); }
+.bl-kpi span { color: var(--muted); font-size: 14px; }
+.bl-kpi b { display: block; font-size: 32px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin-top: 4px; }
+
+/* Status badges */
+.bl-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.bl-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.s-paid { color: var(--paid); background: var(--paid-bg); }
+.s-pend { color: var(--pend); background: var(--pend-bg); }
+.s-over { color: var(--over); background: var(--over-bg); }
+.s-np   { color: var(--np);   background: var(--np-bg); }
+
+/* Book rows */
+.bl-book { display: grid; grid-template-columns: 6px 1fr auto; gap: 18px; padding: 20px 22px; border-top: 1px solid var(--line); }
+.bl-book:first-of-type { border-top: 0; }
+.bl-spine { border-radius: 3px; background: var(--spine, var(--np)); }
+.bl-book h3 { font: 600 21px/1.25 var(--serif); margin: 0 0 4px; color: var(--ink); }
+.bl-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 13.5px; }
+.bl-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px 20px; margin-top: 14px; }
+.bl-figs div span { display: block; color: var(--muted); font-size: 12.5px; }
+.bl-figs div b { font-size: 16px; font-weight: 600; }
+.bl-plat { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.bl-plat span { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); }
+
+/* Production track */
+.bl-track { display: flex; gap: 4px; margin-top: 14px; }
+.bl-track i { flex: 1; height: 6px; border-radius: 3px; background: var(--np-bg); }
+.bl-track i.done { background: var(--coral); }
+.bl-track i.now { background: repeating-linear-gradient(90deg, var(--coral) 0 6px, #f8b3ba 6px 12px); }
+.bl-track-l { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+/* Buttons */
+.bl-btn { border: 0; border-radius: 999px; padding: 10px 20px; background: var(--coral); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.bl-btn:hover { background: #e3505f; }
+.bl-btn:disabled { background: #e9dcd8; color: #8c8280; cursor: not-allowed; }
+.bl-btn.ghost { background: #fff; color: var(--ink); border: 1px solid #ddd0ca; }
+.bl-btn.ghost:hover { background: var(--paper); }
+.bl-btn.sm { padding: 6px 14px; font-size: 13.5px; }
+
+/* Tables and rows (admin) */
+.bl-row { display: grid; align-items: center; gap: 14px; padding: 14px 22px; border-top: 1px solid var(--line); }
+.bl-row.head { color: var(--muted); font-size: 13px; border-top: 0; padding-top: 10px; padding-bottom: 10px; background: #fdf8f5; }
+.bl-row.click { cursor: pointer; }
+.bl-row.click:hover { background: #fffaf8; }
+.bl-row .r { text-align: right; }
+.bl-name { font-weight: 600; }
+.bl-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.bl-input { border: 1px solid #ddd0ca; background: #fff; border-radius: 999px; padding: 8px 16px; min-width: 220px; }
+.bl-seg { display: inline-flex; background: #f6eeea; border-radius: 999px; padding: 3px; }
+.bl-seg button { border: 0; background: none; padding: 6px 13px; border-radius: 999px; cursor: pointer; font-size: 13.5px; color: var(--muted); }
+.bl-seg button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.bl-empty { padding: 36px 22px; text-align: center; color: var(--muted); }
+
+/* Drawer (admin author detail) */
+.bl-scrim { position: fixed; inset: 0; background: rgba(42,32,36,.38); z-index: 60; }
+.bl-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(760px, 100%); background: var(--paper); z-index: 61; overflow: auto; box-shadow: -12px 0 40px rgba(42,32,36,.18); }
+.bl-drawer-h { padding: 26px 30px 18px; background: linear-gradient(120deg, var(--cream), #fde3e3); display: grid; gap: 14px; }
+.bl-drawer-h h2 { font: 600 34px/1.1 var(--serif); margin: 0; color: var(--ink); }
+.bl-drawer-b { padding: 22px 30px 40px; display: grid; gap: 18px; }
+.bl-close { position: absolute; top: 18px; right: 20px; border: 0; background: rgba(255,255,255,.7); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+.bl-email { white-space: pre-wrap; font-size: 14.5px; line-height: 1.6; padding: 18px 22px; }
+.bl-note { font-size: 13.5px; padding: 10px 14px; border-radius: 12px; }
+
+/* Login */
+.bl-login { min-height: 100%; display: grid; grid-template-columns: 1.05fr 1fr; }
+.bl-login-art { background: var(--ink); color: #fff; padding: 44px 56px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.bl-login-art h1 { font: 600 clamp(38px, 4.4vw, 58px)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 16px; max-width: 12ch; }
+.bl-login-art p { color: rgba(255,255,255,.74); font-size: 17px; max-width: 40ch; margin: 0; }
+.bl-shelf { display: inline-flex; align-items: flex-end; gap: 7px; height: 190px; margin-top: 30px; }
+.bl-shelf span { width: var(--w); height: var(--h); background: linear-gradient(transparent 16px, rgba(0,0,0,.14) 16px 20px, transparent 20px calc(100% - 22px), rgba(0,0,0,.14) calc(100% - 22px) calc(100% - 18px), transparent 0), var(--c); border-radius: 3px 3px 0 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 12.5px var(--serif); color: rgba(255,255,255,.88); padding: 10px 0; text-align: center; overflow: hidden; }
+.bl-shelf-base { width: 100%; max-width: 420px; height: 6px; background: #4a3a40; border-radius: 3px; }
+.bl-login-form { display: grid; place-items: center; padding: 40px 24px; background: var(--paper); }
+.bl-form { width: min(400px, 100%); display: grid; gap: 16px; }
+.bl-form h2 { font: 600 32px/1.15 var(--serif); margin: 0; color: var(--ink); }
+.bl-form label { display: grid; gap: 6px; font-weight: 500; font-size: 14px; }
+.bl-form input { border: 1px solid #d9ccc6; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.bl-form input:focus { border-color: var(--coral); outline: 3px solid #fcd5d9; }
+.bl-form .bl-btn { padding: 13px; font-size: 15.5px; }
+.bl-err { color: var(--over); background: var(--over-bg); }
+.bl-help { color: var(--muted); font-size: 13.5px; text-align: center; }
+
+/* #bl-root covers the viewport and scrolls itself; the fixed-width Bubble page behind it must not add scrollbars */
+html:has(#bl-root), body:has(#bl-root) { overflow: hidden !important; }
+#bl-root { overflow-x: hidden; }
+.bl-row > *, .bl-book > *, .bl-hero > * { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .bl-hero { grid-template-columns: 1fr; padding: 24px 20px; gap: 20px; }
+  .bl-hello { font-size: clamp(28px, 8vw, 34px); }
+  #bl-root section, #bl-root main { scroll-margin-top: 112px; }
+  .bl-lede { font-size: 16px; }
+  .bl-donut { flex-wrap: wrap; }
+  .bl-donut svg { width: 120px; height: 120px; }
+  .bl-login { grid-template-columns: 1fr; }
+  .bl-login-art { padding: 28px 20px; gap: 20px; }
+  .bl-shelf { height: 110px; max-width: 100%; overflow: hidden; margin-top: 20px; }
+  .bl-shelf span { height: calc(var(--h) * .6); font-size: 0; }
+  .bl-login-form { padding: 28px 20px 40px; }
+  .bl-nav-in { padding: 10px 16px; gap: 10px 16px; flex-wrap: wrap; }
+  .bl-page { padding: 18px 14px 48px; gap: 16px; }
+  /* tabs move to their own scrollable row instead of disappearing */
+  .bl-tabs { order: 3; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; }
+  .bl-tab { white-space: nowrap; padding: 6px 12px; }
+  .bl-user { margin-left: auto; gap: 8px; }
+  .bl-hide-sm { display: none !important; }
+  .bl-row { grid-template-columns: minmax(0, 1fr) auto auto !important; gap: 10px; padding: 12px 16px; }
+  .bl-card-h { padding: 14px 16px; }
+  .bl-tools, .bl-tools > * { width: 100%; }
+  .bl-input { min-width: 0 !important; width: 100%; }
+  .bl-seg { flex-wrap: wrap; border-radius: 16px; }
+  .bl-seg button { flex: 1 1 auto; }
+  .bl-kpis { grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: inherit; }
+  .bl-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .bl-btn { white-space: normal; text-align: center; }
+  .bl-kpi { padding: 16px; }
+  .bl-kpi b { font-size: 22px; }
+  .bl-kpi + .bl-kpi { border-left: 0; }
+  .bl-kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .bl-kpi:nth-child(even) { border-left: 1px solid var(--line); }
+  .bl-book { grid-template-columns: 5px minmax(0, 1fr); gap: 4px 14px; padding: 16px; }
+  .bl-book > :last-child { grid-column: 2; grid-row: 1; justify-self: start; margin-bottom: 6px; }
+  .bl-book > :nth-child(2) { grid-row: 2; }
+  .bl-book .bl-spine { grid-row: 1 / 3; }
+  .bl-book h3 { font-size: 19px; }
+  .bl-figs { grid-template-columns: 1fr 1fr; }
+  .bl-drawer-h { padding: 22px 56px 16px 18px; }
+  .bl-drawer-h h2 { font-size: 26px; }
+  .bl-drawer-b { padding: 16px 14px 32px; }
+  .bl-email { padding: 14px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bl-drawer { animation: bl-in .22s ease-out; }
+  @keyframes bl-in { from { transform: translateX(24px); opacity: .6; } }
+}
+#bl-root section, #bl-root main { scroll-margin-top: 76px; }
+</style>
+<script>
+const DATA = {"authors":"AUTH001␟Priya Sharma␟priya.sharma@email.com␟+91-98765-43210␟Mumbai␟2023-03-15␟2026-01-01␞AUTH002␟Rohit Kapoor␟rohit.kapoor@email.com␟+91-87654-32109␟Delhi␟2022-11-08␟2026-01-01␞AUTH003␟Ananya Reddy␟ananya.reddy@email.com␟+91-76543-21098␟Hyderabad␟2024-02-20␟2026-01-01␞AUTH004␟Vikram Joshi␟vikram.joshi@email.com␟+91-65432-10987␟Pune␟2023-07-12␟2026-01-01␞AUTH005␟Meera Nair␟meera.nair@email.com␟+91-54321-09876␟Kochi␟2023-01-05␟2026-01-01␞AUTH006␟Arjun Malhotra␟arjun.malhotra@email.com␟+91-43210-98765␟Chandigarh␟2024-06-01␟2026-01-01␞AUTH007␟Sneha Kulkarni␟sneha.kulkarni@email.com␟+91-32109-87654␟Bangalore␟2022-09-18␟2026-01-01␞AUTH008␟Farhan Sheikh␟farhan.sheikh@email.com␟+91-21098-76543␟Lucknow␟2023-10-01␟2026-01-01␞AUTH009␟Kavita Deshmukh␟kavita.deshmukh@email.com␟+91-10987-65432␟Nagpur␟2024-04-10␟2026-01-01␞AUTH010␟Diya Chatterjee␟diya.chatterjee@email.com␟+91-09876-54321␟Kolkata␟2023-05-22␟2026-01-01","books":"AUTH001␟BK001␟Whispers of the Ganges␟978-93-5XXXX-01-1␟Literary Fiction␟2023-06-20␟Published & Live␟399␟35␟342␟11970␟8400␟2025-10-15␟In-House␟Amazon India, Flipkart, BookLeaf Store␞AUTH001␟BK002␟The Saffron Diaries␟978-93-5XXXX-02-8␟Non-Fiction / Memoir␟2024-01-10␟Published & Live␟450␟42␟189␟7938␟7938␟2025-12-01␟In-House␟Amazon India, BookLeaf Store␞AUTH002␟BK003␟Code & Karma␟978-93-5XXXX-03-5␟Self-Help / Technology␟2023-02-14␟Published & Live␟350␟30␟876␟26280␟21000␟2025-09-01␟Repro India␟Amazon India, Flipkart, Amazon US, BookLeaf Store␞AUTH002␟BK004␟Startup Sutra␟978-93-5XXXX-04-2␟Business / Entrepreneurship␟2024-05-22␟Published & Live␟499␟48␟1203␟57744␟50000␟2025-11-15␟In-House␟Amazon India, Flipkart, Amazon US, Amazon UK, BookLeaf Store␞AUTH003␟BK005␟Between Two Temples␟978-93-5XXXX-05-9␟Historical Fiction␟2024-07-05␟Published & Live␟425␟38␟67␟2546␟0␟␟Epitome Books␟Amazon India, BookLeaf Store␞AUTH004␟BK006␟Debugging Life␟978-93-5XXXX-06-6␟Self-Help␟2023-11-30␟Published & Live␟299␟25␟534␟13350␟10000␟2025-08-20␟In-House␟Amazon India, Flipkart, BookLeaf Store␞AUTH004␟BK007␟The Last Monsoon␟978-93-5XXXX-07-3␟Poetry␟2024-08-15␟Published & Live␟199␟15␟123␟1845␟1845␟2025-12-01␟In-House␟Amazon India, BookLeaf Store␞AUTH005␟BK008␟Cardamom & Chaos␟978-93-5XXXX-08-0␟Contemporary Fiction␟2023-04-18␟Published & Live␟375␟32␟445␟14240␟14240␟2025-12-01␟Repro India␟Amazon India, Flipkart, BookLeaf Store␞AUTH005␟BK009␟Letters from Lakshadweep␟978-93-5XXXX-09-7␟Travel / Non-Fiction␟2024-03-01␟Published & Live␟550␟55␟201␟11055␟8000␟2025-10-15␟In-House␟Amazon India, Amazon US, BookLeaf Store␞AUTH006␟BK010␟Turban Tales␟978-93-5XXXX-10-3␟Humor / Essays␟2024-09-10␟Published & Live␟325␟28␟88␟2464␟0␟␟In-House␟Amazon India, BookLeaf Store␞AUTH007␟BK011␟The Algorithm of Love␟978-93-5XXXX-11-0␟Romance␟2022-12-25␟Published & Live␟299␟25␟1567␟39175␟35000␟2025-11-15␟Repro India␟Amazon India, Flipkart, Amazon US, BookLeaf Store␞AUTH007␟BK012␟Ctrl+Alt+Delete My Ex␟978-93-5XXXX-12-7␟Romance / Humor␟2024-02-14␟Published & Live␟350␟30␟723␟21690␟18000␟2025-10-15␟In-House␟Amazon India, Flipkart, BookLeaf Store␞AUTH007␟BK013␟Midnight in Mysore␟978-93-5XXXX-13-4␟Thriller␟␟In Production - Cover Design␟␟␟0␟0␟0␟␟␟␞AUTH008␟BK014␟Ghazal of the Forgotten␟978-93-5XXXX-14-1␟Poetry / Urdu Literature␟2024-01-26␟Published & Live␟250␟20␟156␟3120␟3120␟2025-12-01␟Epitome Books␟Amazon India, BookLeaf Store␞AUTH009␟BK015␟Raising Roots␟978-93-5XXXX-15-8␟Parenting / Non-Fiction␟␟In Production - Typesetting␟␟␟0␟0␟0␟␟␟␞AUTH009␟BK016␟The Nagpur Notebooks␟978-93-5XXXX-16-5␟Essays / Memoir␟2024-11-05␟Published & Live␟299␟25␟34␟850␟0␟␟In-House␟Amazon India, BookLeaf Store␞AUTH010␟BK017␟Durga’s Daughters␟978-93-5XXXX-17-2␟Literary Fiction␟2023-10-15␟Published & Live␟475␟45␟612␟27540␟25000␟2025-11-15␟Repro India␟Amazon India, Flipkart, Amazon US, BookLeaf Store␞AUTH010␟BK018␟Howrah Nights␟978-93-5XXXX-18-9␟Crime / Thriller␟2025-01-20␟Published & Live␟399␟35␟45␟1575␟0␟␟In-House␟Amazon India, BookLeaf Store","payouts":"AUTH001␟BK001␟8400␟2025-10-15␞AUTH001␟BK002␟7938␟2025-12-01␞AUTH002␟BK003␟21000␟2025-09-01␞AUTH002␟BK004␟50000␟2025-11-15␞AUTH004␟BK006␟10000␟2025-08-20␞AUTH004␟BK007␟1845␟2025-12-01␞AUTH005␟BK008␟14240␟2025-12-01␞AUTH005␟BK009␟8000␟2025-10-15␞AUTH007␟BK011␟35000␟2025-11-15␞AUTH007␟BK012␟18000␟2025-10-15␞AUTH008␟BK014␟3120␟2025-12-01␞AUTH010␟BK017␟25000␟2025-11-15","byAuthor":{"AUTH001":{"authors":"AUTH001␟Priya Sharma␟priya.sharma@email.com␟+91-98765-43210␟Mumbai␟2023-03-15␟2026-01-01","books":"AUTH001␟BK001␟Whispers of the Ganges␟978-93-5XXXX-01-1␟Literary Fiction␟2023-06-20␟Published & Live␟399␟35␟342␟11970␟8400␟2025-10-15␟In-House␟Amazon India, Flipkart, BookLeaf Store␞AUTH001␟BK002␟The Saffron Diaries␟978-93-5XXXX-02-8␟Non-Fiction / Memoir␟2024-01-10␟Published & Live␟450␟42␟189␟7938␟7938␟2025-12-01␟In-House␟Amazon India, BookLeaf Store","payouts":"AUTH001␟BK001␟8400␟2025-10-15␞AUTH001␟BK002␟7938␟2025-12-01","name":"Priya Sharma","email":"priya.sharma@email.com"},"AUTH002":{"authors":"AUTH002␟Rohit Kapoor␟rohit.kapoor@email.com␟+91-87654-32109␟Delhi␟2022-11-08␟2026-01-01","books":"AUTH002␟BK003␟Code & Karma␟978-93-5XXXX-03-5␟Self-Help / Technology␟2023-02-14␟Published & Live␟350␟30␟876␟26280␟21000␟2025-09-01␟Repro India␟Amazon India, Flipkart, Amazon US, BookLeaf Store␞AUTH002␟BK004␟Startup Sutra␟978-93-5XXXX-04-2␟Business / Entrepreneurship␟2024-05-22␟Published & Live␟499␟48␟1203␟57744␟50000␟2025-11-15␟In-House␟Amazon India, Flipkart, Amazon US, Amazon UK, BookLeaf Store","payouts":"AUTH002␟BK003␟21000␟2025-09-01␞AUTH002␟BK004␟50000␟2025-11-15","name":"Rohit Kapoor","email":"rohit.kapoor@email.com"},"AUTH003":{"authors":"AUTH003␟Ananya Reddy␟ananya.reddy@email.com␟+91-76543-21098␟Hyderabad␟2024-02-20␟2026-01-01","books":"AUTH003␟BK005␟Between Two Temples␟978-93-5XXXX-05-9␟Historical Fiction␟2024-07-05␟Published & Live␟425␟38␟67␟2546␟0␟␟Epitome Books␟Amazon India, BookLeaf Store","payouts":"","name":"Ananya Reddy","email":"ananya.reddy@email.com"},"AUTH004":{"authors":"AUTH004␟Vikram Joshi␟vikram.joshi@email.com␟+91-65432-10987␟Pune␟2023-07-12␟2026-01-01","books":"AUTH004␟BK006␟Debugging Life␟978-93-5XXXX-06-6␟Self-Help␟2023-11-30␟Published & Live␟299␟25␟534␟13350␟10000␟2025-08-20␟In-House␟Amazon India, Flipkart, BookLeaf Store␞AUTH004␟BK007␟The Last Monsoon␟978-93-5XXXX-07-3␟Poetry␟2024-08-15␟Published & Live␟199␟15␟123␟1845␟1845␟2025-12-01␟In-House␟Amazon India, BookLeaf Store","payouts":"AUTH004␟BK006␟10000␟2025-08-20␞AUTH004␟BK007␟1845␟2025-12-01","name":"Vikram Joshi","email":"vikram.joshi@email.com"},"AUTH005":{"authors":"AUTH005␟Meera Nair␟meera.nair@email.com␟+91-54321-09876␟Kochi␟2023-01-05␟2026-01-01","books":"AUTH005␟BK008␟Cardamom & Chaos␟978-93-5XXXX-08-0␟Contemporary Fiction␟2023-04-18␟Published & Live␟375␟32␟445␟14240␟14240␟2025-12-01␟Repro India␟Amazon India, Flipkart, BookLeaf Store␞AUTH005␟BK009␟Letters from Lakshadweep␟978-93-5XXXX-09-7␟Travel / Non-Fiction␟2024-03-01␟Published & Live␟550␟55␟201␟11055␟8000␟2025-10-15␟In-House␟Amazon India, Amazon US, BookLeaf Store","payouts":"AUTH005␟BK008␟14240␟2025-12-01␞AUTH005␟BK009␟8000␟2025-10-15","name":"Meera Nair","email":"meera.nair@email.com"},"AUTH006":{"authors":"AUTH006␟Arjun Malhotra␟arjun.malhotra@email.com␟+91-43210-98765␟Chandigarh␟2024-06-01␟2026-01-01","books":"AUTH006␟BK010␟Turban Tales␟978-93-5XXXX-10-3␟Humor / Essays␟2024-09-10␟Published & Live␟325␟28␟88␟2464␟0␟␟In-House␟Amazon India, BookLeaf Store","payouts":"","name":"Arjun Malhotra","email":"arjun.malhotra@email.com"},"AUTH007":{"authors":"AUTH007␟Sneha Kulkarni␟sneha.kulkarni@email.com␟+91-32109-87654␟Bangalore␟2022-09-18␟2026-01-01","books":"AUTH007␟BK011␟The Algorithm of Love␟978-93-5XXXX-11-0␟Romance␟2022-12-25␟Published & Live␟299␟25␟1567␟39175␟35000␟2025-11-15␟Repro India␟Amazon India, Flipkart, Amazon US, BookLeaf Store␞AUTH007␟BK012␟Ctrl+Alt+Delete My Ex␟978-93-5XXXX-12-7␟Romance / Humor␟2024-02-14␟Published & Live␟350␟30␟723␟21690␟18000␟2025-10-15␟In-House␟Amazon India, Flipkart, BookLeaf Store␞AUTH007␟BK013␟Midnight in Mysore␟978-93-5XXXX-13-4␟Thriller␟␟In Production - Cover Design␟␟␟0␟0␟0␟␟␟","payouts":"AUTH007␟BK011␟35000␟2025-11-15␞AUTH007␟BK012␟18000␟2025-10-15","name":"Sneha Kulkarni","email":"sneha.kulkarni@email.com"},"AUTH008":{"authors":"AUTH008␟Farhan Sheikh␟farhan.sheikh@email.com␟+91-21098-76543␟Lucknow␟2023-10-01␟2026-01-01","books":"AUTH008␟BK014␟Ghazal of the Forgotten␟978-93-5XXXX-14-1␟Poetry / Urdu Literature␟2024-01-26␟Published & Live␟250␟20␟156␟3120␟3120␟2025-12-01␟Epitome Books␟Amazon India, BookLeaf Store","payouts":"AUTH008␟BK014␟3120␟2025-12-01","name":"Farhan Sheikh","email":"farhan.sheikh@email.com"},"AUTH009":{"authors":"AUTH009␟Kavita Deshmukh␟kavita.deshmukh@email.com␟+91-10987-65432␟Nagpur␟2024-04-10␟2026-01-01","books":"AUTH009␟BK015␟Raising Roots␟978-93-5XXXX-15-8␟Parenting / Non-Fiction␟␟In Production - Typesetting␟␟␟0␟0␟0␟␟␟␞AUTH009␟BK016␟The Nagpur Notebooks␟978-93-5XXXX-16-5␟Essays / Memoir␟2024-11-05␟Published & Live␟299␟25␟34␟850␟0␟␟In-House␟Amazon India, BookLeaf Store","payouts":"","name":"Kavita Deshmukh","email":"kavita.deshmukh@email.com"},"AUTH010":{"authors":"AUTH010␟Diya Chatterjee␟diya.chatterjee@email.com␟+91-09876-54321␟Kolkata␟2023-05-22␟2026-01-01","books":"AUTH010␟BK017␟Durga’s Daughters␟978-93-5XXXX-17-2␟Literary Fiction␟2023-10-15␟Published & Live␟475␟45␟612␟27540␟25000␟2025-11-15␟Repro India␟Amazon India, Flipkart, Amazon US, BookLeaf Store␞AUTH010␟BK018␟Howrah Nights␟978-93-5XXXX-18-9␟Crime / Thriller␟2025-01-20␟Published & Live␟399␟35␟45␟1575␟0␟␟In-House␟Amazon India, BookLeaf Store","payouts":"AUTH010␟BK017␟25000␟2025-11-15","name":"Diya Chatterjee","email":"diya.chatterjee@email.com"}}};
+const qs = new URLSearchParams(location.search);
+const put = (l, v) => { const t = document.querySelector('textarea[data-bl="' + l + '"]'); if (t) t.value = v; };
+
+
+window.bubble_fn_login = ([email]) => setTimeout(() => /admin/.test(email) ? location.href = 'preview-admin.html'
+  : Object.entries(DATA.byAuthor).some(([id, a]) => a.email === email && (location.href = 'preview-dashboard.html?author=' + id)) || window.blLoginError(), 600);
+window.bubble_fn_logout = () => location.href = 'preview-login.html';
+</script>
+<script>(function(){// Single source of the royalty rules. Used by import_to_bubble.js (stores statuses in Bubble)
+// and inlined into the n8n "Build AI Prompt" Code node by build_workflow.js.
+// Field names are the dataset's own; Bubble fields use the same names, so the Data API returns them unchanged.
+
+const DAY = 86400000;
+const MIN_PAYOUT = 1000; // KB: balances under ₹1,000 roll over to the next quarter
+// "Today" for the badge rules. The importer stores it on each Author (status_as_of) and Bubble sends it
+// to n8n, so the dashboard badges and the email always agree. Missing or malformed: the real current date.
+const asOfDate = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? new Date(s + 'T00:00:00Z') : new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00Z'));
+const isPublished = b => String(b.status || '').startsWith('Published');
+const pendingOf = b => Math.max(0, (b.total_royalty_earned || 0) - (b.royalty_paid || 0));
+
+// Badge rule (brief A2) plus the KB threshold: an author whose total pending is under ₹1,000
+// is waiting on rollover, not overdue. Returns 'Fully Paid' | 'Pending' | 'Overdue' | 'Not Published'.
+function bookStatus(book, authorPending, today) {
+  if (!isPublished(book)) return 'Not Published';
+  if (pendingOf(book) <= 0) return 'Fully Paid';
+  if (authorPending < MIN_PAYOUT) return 'Pending';
+  const last = book.last_royalty_payout_date && new Date(book.last_royalty_payout_date);
+  const pub = book.publication_date && new Date(book.publication_date);
+  if (last ? today - last > 90 * DAY : pub && today - pub > 90 * DAY) return 'Overdue';
+  return 'Pending';
+}
+
+// KB: royalties are calculated quarterly and paid within 45 days of the quarter ending.
+// Next payout = the earliest quarter-end + 45 days that is still >= today.
+function nextPayoutDate(today) {
+  const q = Math.floor(today.getUTCMonth() / 3);
+  for (let i = 0; ; i++) {
+    const due = new Date(Date.UTC(today.getUTCFullYear(), (q + i) * 3, 0) + 45 * DAY);
+    if (due >= today) return due;
+  }
+}
+
+function summarise(author, books, today = asOfDate()) {
+  const authorPending = books.reduce((s, b) => s + pendingOf(b), 0);
+  const rows = books.map(b => ({
+    title: b.title,
+    status: b.status,
+    genre: b.genre,
+    publication_date: b.publication_date || null,
+    copies_sold: b.total_copies_sold || 0,
+    royalty_per_copy: b.author_royalty_per_copy || null,
+    royalty_earned: b.total_royalty_earned || 0,
+    royalty_paid: b.royalty_paid || 0,
+    royalty_pending: pendingOf(b),
+    last_payout_date: b.last_royalty_payout_date || null,
+    available_on: b.available_on || [],
+    payout_status: bookStatus(b, authorPending, today),
+  }));
+  const sum = k => rows.reduce((s, r) => s + r[k], 0);
+  const statuses = rows.map(r => r.payout_status);
+  return {
+    author_name: author.name,
+    author_email: author.email,
+    as_of_date: today.toISOString().slice(0, 10),
+    published_books: rows.filter(isPublished),
+    in_production_books: rows.filter(r => !isPublished(r))
+      .map(r => ({ title: r.title, genre: r.genre, stage: String(r.status || 'Not started').replace(/^In Production\s*-\s*/, '') })),
+    totals: { earned: sum('royalty_earned'), paid: sum('royalty_paid'), pending: authorPending },
+    // Nothing published yet (no books, or all in production) is not "Fully Paid".
+    payout_status: !rows.some(isPublished) ? 'Not Published'
+      : statuses.includes('Overdue') ? 'Overdue' : authorPending > 0 ? 'Pending' : 'Fully Paid',
+    below_minimum_threshold: authorPending > 0 && authorPending < MIN_PAYOUT,
+    minimum_payout: MIN_PAYOUT,
+    next_payout_date: nextPayoutDate(today).toISOString().slice(0, 10),
+    any_overdue: statuses.includes('Overdue'),
+  };
+}
+
+
+
+// Shared helpers for every page. royalty_logic.js is inlined above this file by scripts/build_ui.js,
+// so the badges here use exactly the rules the n8n email uses.
+
+// Bubble writes each list into a hidden <textarea data-bl="name">: records split by ␞, fields by ␟.
+// Plain text (not JSON) so quotes, commas or line breaks in a title can never break the page.
+const BL_FIELDS = {
+  me: ['name', 'email', 'role'],
+  authors: ['author_id', 'name', 'email', 'phone', 'city', 'joined_date', 'status_as_of'],
+  books: ['author_id', 'book_id', 'title', 'isbn', 'genre', 'publication_date', 'status', 'mrp', 'author_royalty_per_copy',
+    'total_copies_sold', 'total_royalty_earned', 'royalty_paid', 'last_royalty_payout_date', 'print_partner', 'available_on'],
+  payouts: ['author_id', 'book_id', 'amount', 'payout_date'],
+  logs: ['log_id', 'author_id', 'status', 'trigger_type', 'triggered_by', 'created', 'completed_at', 'email_subject', 'email_body', 'error_message'],
+};
+// Calendar dates are kept as yyyy-mm-dd whatever format Bubble prints them in (read in local time, so IST never shifts a day).
+const BL_DAY = ['joined_date', 'status_as_of', 'publication_date', 'last_royalty_payout_date', 'payout_date'];
+const dayOnly = v => { if (!v || /^\d{4}-\d{2}-\d{2}$/.test(v)) return v || ''; const d = new Date(/^\d{10,}$/.test(v) ? Number(v) : v);
+  return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const BL_NUM = new Set(['mrp', 'author_royalty_per_copy', 'total_copies_sold', 'total_royalty_earned', 'royalty_paid', 'amount']);
+
+function blRead(name) {
+  const el = document.querySelector(`textarea[data-bl="${name}"]`);
+  const raw = el ? el.value.trim() : '';
+  if (!raw) return [];
+  return raw.split('\u241E').filter(r => r.trim()).map(rec => {
+    const vals = rec.split('\u241F');
+    const o = {};
+    BL_FIELDS[name].forEach((k, i) => {
+      const v = (vals[i] || '').trim();
+      o[k] = BL_NUM.has(k) ? (v === '' ? null : Number(v.replace(/[^\d.-]/g, ''))) : v;
+    });
+    if (name === 'books') o.available_on = o.available_on ? o.available_on.split(/\s*,\s*/).filter(Boolean) : [];
+    for (const k of BL_DAY) if (k in o) o[k] = dayOnly(o[k]);
+    return o;
+  });
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inr = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+// Dates arrive as yyyy-mm-dd, ISO or Unix milliseconds; anything unreadable shows as a dash.
+const toDate = v => { if (!v) return null; const d = /^\d{10,}$/.test(v) ? new Date(Number(v)) : new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + 'T00:00:00Z' : v); return isNaN(d) ? null : d; };
+const fmtDate = v => { const d = toDate(v); return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '—'; };
+const fmtTime = v => { const d = toDate(v); return d ? d.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'; };
+const firstName = n => String(n || '').trim().split(/\s+/)[0] || 'there';
+const initials = n => String(n || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+const STATUS_CLASS = { 'Fully Paid': 's-paid', 'Pending': 's-pend', 'Overdue': 's-over', 'Not Published': 's-np' };
+const STATUS_COLOR = { 'Fully Paid': 'var(--paid)', 'Pending': '#e0a21a', 'Overdue': 'var(--over)', 'Not Published': '#bdb5b2' };
+const badge = s => `<span class="bl-badge ${STATUS_CLASS[s] || 's-np'}">${esc(s)}</span>`;
+
+// Production stages from the BookLeaf knowledge base, in order.
+const STAGES = ['Manuscript Received', 'Editing', 'Cover Design', 'Typesetting', 'Proofreading', 'ISBN Assignment', 'Printing', 'Distribution Setup', 'Published & Live'];
+function track(stage) {
+  const at = Math.max(0, STAGES.findIndex(s => s.toLowerCase() === String(stage).toLowerCase()));
+  return `<div class="bl-track" role="img" aria-label="Stage ${at + 1} of ${STAGES.length}: ${esc(STAGES[at])}">${STAGES.map((s, i) =>
+    `<i class="${i < at ? 'done' : i === at ? 'now' : ''}" title="${esc(s)}"></i>`).join('')}</div>
+    <div class="bl-track-l"><span>Manuscript</span><span>${esc(STAGES[at])}</span><span>Live</span></div>`;
+}
+
+// Donut of paid vs pending; the ring reads clockwise from 12 o'clock.
+function donut(paid, pending, label) {
+  const total = paid + pending, r = 52, c = 2 * Math.PI * r;
+  const seg = (v, off, col) => v > 0 ? `<circle r="${r}" cx="70" cy="70" fill="none" stroke="${col}" stroke-width="18"
+    stroke-dasharray="${(v / total) * c} ${c}" stroke-dashoffset="${-off / total * c}" transform="rotate(-90 70 70)"/>` : '';
+  return `<div class="bl-donut"><svg viewBox="0 0 140 140" role="img" aria-label="${esc(label)}: ${inr(paid)} paid, ${inr(pending)} pending">
+    <circle r="${r}" cx="70" cy="70" fill="none" stroke="#f3e6e1" stroke-width="18"/>
+    ${total ? seg(paid, 0, 'var(--paid)') + seg(pending, paid, 'var(--coral)') : ''}
+    <text x="70" y="66" text-anchor="middle" font-size="11" fill="#6b6464">${esc(label)}</text>
+    <text x="70" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#2a2024">${inr(total)}</text></svg>
+    <div class="bl-legend"><span><i style="background:var(--paid)"></i>Paid <b class="bl-num">${inr(paid)}</b></span>
+    <span><i style="background:var(--coral)"></i>Pending <b class="bl-num">${inr(pending)}</b></span></div></div>`;
+}
+
+function nav(tabs, me) {
+  return `<header class="bl-nav"><div class="bl-nav-in">
+    <a class="bl-logo" href="#" aria-label="BookLeaf Publishing"><span class="bl-mark"></span><span class="bl-word">BookLeaf<small>Publishing</small></span></a>
+    <nav class="bl-tabs">${tabs.map(t => `<a class="bl-tab" href="${t.href}"${t.on ? ' aria-current="page"' : ''}>${esc(t.label)}</a>`).join('')}</nav>
+    <div class="bl-user"><span class="bl-hide-sm" style="opacity:.8">${esc(me.name || me.email || '')}</span>
+      <span class="bl-avatar" aria-hidden="true">${esc(initials(me.name || me.email))}</span>
+      <button class="bl-link-btn" data-act="logout">Log out</button></div></div></header>`;
+}
+
+// Calls a Bubble workflow through the Toolbox "Javascript to Bubble" element (bubble_fn_<name>).
+function bubbleCall(name, value) {
+  const fn = window['bubble_fn_' + name];
+  if (typeof fn === 'function') { fn(value); return true; }
+  console.warn('Bubble bridge missing: bubble_fn_' + name);
+  return false;
+}
+
+// One persistent root on <body>, so Bubble re-rendering the HTML element (on any data change) keeps scroll and UI state.
+function blRoot() {
+  let root = document.getElementById('bl-root');
+  if (!root) { root = document.createElement('div'); root.id = 'bl-root'; document.body.appendChild(root); }
+  return root;
+}
+window.BL_STATE = window.BL_STATE || {};
+
+// Nav tabs for every view: click scrolls to the section; scrolling marks the section in view as current.
+// Listeners sit on document, so they survive Bubble re-rendering #bl-root.
+(function () {
+  if (window.blTabSpy) return; window.blTabSpy = 1;
+  const root = () => document.getElementById('bl-root');
+  const mark = id => root().querySelectorAll('.bl-tab').forEach(t => t.toggleAttribute('aria-current', t.getAttribute('href') === '#' + id));
+  let clickedAt = 0;
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('#bl-root .bl-tab'), t = a && root().querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    mark(t.id); clickedAt = Date.now();
+    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, true);
+  document.addEventListener('scroll', e => {
+    const r = root();
+    if (e.target !== r || Date.now() - clickedAt < 900) return; // let a tab click's smooth scroll finish
+    const tabs = [...r.querySelectorAll('.bl-tab')], nav = r.querySelector('.bl-nav');
+    if (!tabs.length) return;
+    const line = (nav ? nav.offsetHeight : 0) + 24;
+    let cur = tabs[0].getAttribute('href').slice(1);
+    for (const t of tabs) { const s = r.querySelector(t.getAttribute('href')); if (s && s.getBoundingClientRect().top <= line) cur = s.id; }
+    if (r.scrollTop + r.clientHeight >= r.scrollHeight - 4) cur = tabs[tabs.length - 1].getAttribute('href').slice(1); // short last section
+    mark(cur);
+  }, true);
+})();
+
+// Everything an author's view needs, computed once with the shared rules.
+function authorView(author, allBooks, allPayouts) {
+  const books = allBooks.filter(b => b.author_id === author.author_id);
+  const asOf = asOfDate(author.status_as_of);
+  const s = summarise(author, books, asOf);
+  const rows = books.map((b, i) => {
+    const r = s.published_books.find(p => p.title === b.title && p.publication_date === (b.publication_date || null));
+    return { ...b, row: r || null, stage: String(b.status || '').replace(/^In Production\s*-\s*/, '') };
+  });
+  const payouts = allPayouts.filter(p => p.author_id === author.author_id)
+    .map(p => ({ ...p, title: (books.find(b => b.book_id === p.book_id) || {}).title || p.book_id }))
+    .sort((a, b) => (toDate(b.payout_date) || 0) - (toDate(a.payout_date) || 0));
+  return { author, s, rows, payouts, asOf };
+}
+
+// The personal line under "Hi <name>". Mirrors the email's payout rules.
+function statusLine(v, you = true) {
+  const { s, rows } = v;
+  const over = rows.filter(r => r.row && r.row.payout_status === 'Overdue');
+  const overAmt = over.reduce((t, r) => t + r.row.royalty_pending, 0);
+  const prod = rows.filter(r => !r.row);
+  const Y = you ? 'you' : 'them', Yr = you ? 'your' : 'their';
+  if (s.payout_status === 'Not Published')
+    return prod.length ? `${esc(prod[0].title)} is in ${esc(prod[0].stage)}. Royalties start the day it goes live.` : `No books yet. Royalties start the day ${Yr} first book goes live.`;
+  if (over.length)
+    { const rest = s.totals.pending - overAmt;
+      return `We owe ${Y} ${inr(overAmt)} on ${over.map(r => esc(r.title)).join(' and ')}, and it's late. That's on us. Our royalties team is reviewing it and will get back to ${Y} within 48 hours.`
+        + (rest > 0 ? ` The other ${inr(rest)} is on track for ${fmtDate(s.next_payout_date)}.` : ''); }
+  if (s.below_minimum_threshold)
+    return `${inr(s.totals.pending)} is building up. Payouts start at ${inr(s.minimum_payout)}, so it rolls into next quarter and goes out once ${Yr} balance crosses that.`;
+  if (s.totals.pending > 0)
+    return `${inr(s.totals.pending)} is on its way. Expect it in ${Yr} bank account by ${fmtDate(s.next_payout_date)}.`;
+  return `${you ? "You're" : "They're"} fully paid up: ${inr(s.totals.paid)} across ${s.published_books.length} ${s.published_books.length === 1 ? 'book' : 'books'}, nothing outstanding.`;
+}
+
+function kpisHtml(s) {
+  return `<section class="bl-card bl-kpis" aria-label="Royalty totals">
+    <div class="bl-kpi" style="--kpi:var(--ink)"><span>Total earned</span><b class="bl-num">${inr(s.totals.earned)}</b></div>
+    <div class="bl-kpi" style="--kpi:var(--paid)"><span>Paid to date</span><b class="bl-num">${inr(s.totals.paid)}</b></div>
+    <div class="bl-kpi" style="--kpi:var(--coral)"><span>Pending</span><b class="bl-num">${inr(s.totals.pending)}</b></div></section>`;
+}
+
+function booksHtml(v) {
+  if (!v.rows.length) return `<div class="bl-empty">No books yet. Once a manuscript is with us it shows up here.</div>`;
+  return v.rows.map(b => {
+    const r = b.row, st = r ? r.payout_status : 'Not Published';
+    const meta = [b.isbn && `ISBN ${esc(b.isbn)}`, esc(b.genre), b.publication_date && `Published ${fmtDate(b.publication_date)}`,
+      b.mrp != null && `MRP ${inr(b.mrp)}`].filter(Boolean).map(x => `<span>${x}</span>`).join('');
+    const body = r ? `<div class="bl-figs bl-num">
+        <div><span>Copies sold</span><b>${r.copies_sold.toLocaleString('en-IN')}</b></div>
+        <div><span>Royalty earned</span><b>${inr(r.royalty_earned)}</b></div>
+        <div><span>Paid</span><b>${inr(r.royalty_paid)}</b></div>
+        <div><span>Pending</span><b>${inr(r.royalty_pending)}</b></div>
+        <div><span>Last payout</span><b>${r.last_payout_date ? fmtDate(r.last_payout_date) : 'None yet'}</b></div></div>
+        ${b.available_on.length ? `<div class="bl-plat" aria-label="Available on">${b.available_on.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}`
+      : `<div class="bl-sub" style="margin-top:10px">In production: ${esc(b.stage || 'not started')}</div>${track(b.stage)}`;
+    return `<article class="bl-book" style="--spine:${STATUS_COLOR[st]}"><div class="bl-spine"></div>
+      <div><h3>${esc(b.title)}</h3><div class="bl-meta">${meta}</div>${body}</div><div>${badge(st)}</div></article>`;
+  }).join('');
+}
+
+function payoutsHtml(v) {
+  if (!v.payouts.length) return `<div class="bl-empty">No payouts yet.</div>`;
+  return `<div class="bl-row head" style="grid-template-columns:1fr 2fr 1fr"><span>Date</span><span>Book</span><span class="r">Amount</span></div>` +
+    v.payouts.map(p => `<div class="bl-row" style="grid-template-columns:1fr 2fr 1fr"><span>${fmtDate(p.payout_date)}</span><span>${esc(p.title)}</span><span class="r bl-num">${inr(p.amount)}</span></div>`).join('');
+}
+
+const VIEW = { login: () => {
+// Login page. The form is ours; Bubble does the authentication:
+// bubble_fn_login([email, password]) runs the "Log the user in" workflow, which then routes by role.
+// If Bubble rejects the login, its workflow calls window.blLoginError(message).
+(function () {
+  const root = blRoot();
+  const S = window.BL_STATE;
+  const shelf = [[34, 150, '#f16876'], [26, 120, '#fdf1e5'], [40, 172, '#7d4a58'], [22, 104, '#e9b7a8'], [36, 160, '#c94f5f'],
+    [28, 132, '#f6d5c4'], [44, 186, '#5c3a45'], [24, 116, '#f39a9f'], [32, 146, '#efe0d2'], [38, 168, '#a8545f']];
+  root.innerHTML = `<div class="bl-login">
+    <section class="bl-login-art">
+      <a class="bl-logo" aria-label="BookLeaf Publishing"><span class="bl-mark"></span><span class="bl-word">BookLeaf<small>Publishing</small></span></a>
+      <div>
+        <h1>Every copy sold, accounted for.</h1>
+        <p>See what each of your books has earned, what we've paid you, and when your next payout lands.</p>
+        <div class="bl-shelf" aria-hidden="true">${shelf.map(([w, h, c]) => `<span style="--w:${w}px;--h:${h}px;--c:${c}"></span>`).join('')}</div>
+        <div class="bl-shelf-base" aria-hidden="true"></div>
+      </div>
+      <p style="font-size:14px">Royalty portal for BookLeaf authors and the operations team.</p>
+    </section>
+    <section class="bl-login-form">
+      <form class="bl-form" novalidate>
+        <div><h2>Log in</h2><p class="bl-sub" style="margin:6px 0 0">Use the email address you publish with.</p></div>
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <div class="bl-note bl-err" role="alert" hidden></div>
+        <button class="bl-btn" type="submit">Log in</button>
+        <p class="bl-help">Trouble logging in? Reply to any royalty email from us and we'll sort it out.</p>
+      </form>
+    </section></div>`;
+
+  const form = root.querySelector('form'), err = root.querySelector('[role=alert]'), btn = form.querySelector('button');
+  const showError = msg => { err.textContent = msg; err.hidden = false; btn.disabled = false; btn.textContent = 'Log in'; };
+  window.blLoginError = msg => showError(msg || 'That email and password don\'t match an account. Check both and try again.');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = form.email.value.trim(), password = form.password.value;
+    if (!/^\S+@\S+\.\S+$/.test(email)) return showError('Enter the email address you publish with.');
+    if (!password) return showError('Enter your password.');
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Logging in…';
+    if (!bubbleCall('login', [email, password])) showError('The portal is still loading. Try again in a moment.');
+  });
+  if (S.loginError) { showError(S.loginError); S.loginError = null; }
+})();
+
+},
+dashboard: () => {
+// Author dashboard. Bubble's privacy rules mean the searches only ever return this author's own records.
+(function () {
+  const root = blRoot();
+  const me = blRead('me')[0] || {};
+  const author = blRead('authors')[0];
+  if (!author) {
+    root.innerHTML = nav([], me) + `<main class="bl-page"><div class="bl-card bl-empty">Loading your royalties…<br>
+      <span class="bl-sub">If this stays empty, your login isn't linked to an author profile yet. Reply to any BookLeaf email and we'll link it.</span></div></main>`;
+    return wire();
+  }
+  const v = authorView(author, blRead('books'), blRead('payouts'));
+  const { s } = v;
+  const live = s.published_books.length, prod = v.rows.length - live;
+  const overdue = s.any_overdue;
+  const chips = [
+    live && `${live} ${live === 1 ? 'book' : 'books'} live`,
+    prod && `${prod} in production`,
+    s.totals.pending > 0 && !overdue && !s.below_minimum_threshold && `Next payout by ${fmtDate(s.next_payout_date)}`,
+    `Figures as of ${fmtDate(v.asOf.toISOString().slice(0, 10))}`,
+  ].filter(Boolean);
+
+  root.innerHTML = nav([{ label: 'Overview', href: '#bl-top', on: true }, { label: 'My books', href: '#bl-books' }, { label: 'Payouts', href: '#bl-payouts' }], me) + `
+  <main class="bl-page" id="bl-top">
+    <section class="bl-hero">
+      <div><h1 class="bl-hello">Hi ${esc(firstName(author.name))}</h1>
+        <p class="bl-lede">${statusLine(v)}</p>
+        <div class="bl-chips">${chips.map(c => `<span class="bl-chip">${c}</span>`).join('')}</div></div>
+      ${live ? donut(s.totals.paid, s.totals.pending, 'Earned') : ''}
+    </section>
+    ${live ? kpisHtml(s) : ''}
+    <section class="bl-card" id="bl-books"><div class="bl-card-h"><h2>My books</h2>
+      <span class="bl-sub">Green: paid up. Amber: pending, within the payout cycle. Red: overdue.</span></div>${booksHtml(v)}</section>
+    <section class="bl-card" id="bl-payouts"><div class="bl-card-h"><h2>Payout history</h2>
+      <span class="bl-sub">Paid by bank transfer, within 45 days of each quarter ending</span></div>${payoutsHtml(v)}</section>
+    <p class="bl-sub" style="text-align:center;margin:8px 0 0">BookLeaf author dashboard. Questions about a figure? Reply to any royalty email and our author relations team will help.</p>
+  </main>`;
+  wire();
+
+  function wire() {
+    root.querySelector('[data-act=logout]')?.addEventListener('click', () => bubbleCall('logout', 'x'));
+  }
+})();
+
+},
+admin: () => {
+// Admin portal. Generate & Send calls the Bubble workflow bubble_fn_generate([author_id, trigger_type]);
+// that workflow writes a Pending NotificationLog, calls n8n and records Success or Failed from n8n's reply.
+// Bubble re-renders this element whenever the log changes, so statuses update live.
+(function () {
+  const root = blRoot();
+  const S = window.BL_STATE;
+  S.q = S.q || ''; S.city = S.city || ''; S.status = S.status || 'All'; S.recent = S.recent || {};
+  const TIMEOUT_MS = 90000;   // a Pending log older than this shows as timed out (n8n's AI chain gives up well before)
+  const BULK_GAP_MS = 8000;   // spacing between bulk sends, inside the free AI tiers' per-minute limits
+
+  function render() {
+    const me = blRead('me')[0] || {};
+    const books = blRead('books'), payouts = blRead('payouts');
+    const logs = blRead('logs').sort((a, b) => (toDate(b.created) || 0) - (toDate(a.created) || 0));
+    const views = blRead('authors').map(a => authorView(a, books, payouts));
+    const byId = Object.fromEntries(views.map(v => [v.author.author_id, v]));
+    const now = Date.now();
+    const logState = l => l.status === 'Pending' && now - (toDate(l.created) || now) > TIMEOUT_MS ? 'Timed out' : l.status;
+    const lastLog = id => logs.find(l => l.author_id === id);
+    // Busy from the click until Bubble's log for this request shows up (15 s cap), then for as long as that log is Pending.
+    const sending = id => { const l = lastLog(id), fresh = l && (toDate(l.created) || 0) >= (S.recent[id] || 0) - 5000;
+      return (S.recent[id] && now - S.recent[id] < 15000 && !fresh) || (l && logState(l) === 'Pending'); };
+
+    const tot = k => views.reduce((t, v) => t + v.s.totals[k], 0);
+    // Only the overdue books' pending counts as overdue; the rest of an author's balance may still be on schedule.
+    const overAmt = v => v.rows.reduce((t, r) => t + (r.row && r.row.payout_status === 'Overdue' ? r.row.royalty_pending : 0), 0);
+    const over = views.filter(v => v.s.any_overdue).sort((a, b) => overAmt(b) - overAmt(a));
+    const eligible = views.filter(v => v.s.totals.pending > 0);
+    const cities = [...new Set(views.map(v => v.author.city).filter(Boolean))].sort();
+    const list = views.filter(v => (!S.q || v.author.name.toLowerCase().includes(S.q.toLowerCase()))
+      && (!S.city || v.author.city === S.city) && (S.status === 'All' || v.s.payout_status === S.status))
+      .sort((a, b) => a.author.name.localeCompare(b.author.name));
+    const bulk = S.bulk;
+    // After a bulk run, tally each author's newest log from this run (a missing log still counts as sending).
+    const bulkDone = bulk && bulk.i >= bulk.ids.length && bulk.ids.reduce((t, id) => {
+      const l = logs.find(x => x.author_id === id && (toDate(x.created) || 0) >= bulk.started - 5000), st = l ? logState(l) : 'Pending';
+      t[st === 'Success' ? 'sent' : st === 'Pending' ? 'waiting' : 'failed']++; return t; }, { sent: 0, failed: 0, waiting: 0 });
+    const hour = new Date().getHours();
+    const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
+    const logStatusBadge = st => `<span class="bl-badge ${st === 'Success' ? 's-paid' : st === 'Pending' ? 's-pend' : 's-over'}">${esc(st === 'Success' ? 'Sent' : st === 'Pending' ? 'Sending' : st)}</span>`;
+    const grid = '2.2fr 1fr .7fr 1fr 1fr 1fr 1.1fr 88px';
+
+    const prev = root.querySelector('.bl-drawer'), prevTop = prev ? prev.scrollTop : 0;
+    root.innerHTML = nav([{ label: 'Authors', href: '#bl-authors', on: true }, { label: 'Notification log', href: '#bl-log' }], me) + `
+    <main class="bl-page" id="bl-top">
+      <section class="bl-hero">
+        <div><h1 class="bl-hello">${hello}, ${esc(firstName(me.name || 'team'))}</h1>
+          <p class="bl-lede">${over.length ? `${over.length} ${over.length === 1 ? 'author is' : 'authors are'} waiting on overdue royalties, ${inr(over.reduce((t, v) => t + overAmt(v), 0))} in total. Start there.` : 'No overdue royalties right now.'}
+          ${eligible.length} ${eligible.length === 1 ? 'author has' : 'authors have'} pending royalties to summarise.</p>
+          <div class="bl-chips"><span class="bl-chip">${views.length} authors</span><span class="bl-chip">${books.length} books</span>
+            <span class="bl-chip">${(n => `${n} ${n === 1 ? 'summary' : 'summaries'} sent`)(logs.filter(l => l.status === 'Success').length)}</span></div>
+          <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            ${bulk && bulk.i < bulk.ids.length
+              ? `<button class="bl-btn" disabled>Sending ${bulk.i + 1} of ${bulk.ids.length}…</button><button class="bl-btn ghost" data-act="bulk-stop">Stop</button>`
+              : bulkDone
+              ? `<button class="bl-btn ghost" data-act="bulk" ${eligible.length ? '' : 'disabled'}>Send again</button>
+                 <span class="bl-sub">${bulkDone.waiting ? `Bulk send: ${bulkDone.waiting} still sending…` : `Bulk send finished ${fmtTime(new Date(bulk.started).toISOString())}:`}</span>
+                 ${bulkDone.sent ? `<span class="bl-badge s-paid">${bulkDone.sent} sent</span>` : ''}${bulkDone.failed ? `<span class="bl-badge s-over">${bulkDone.failed} failed</span>` : ''}`
+              : `<button class="bl-btn" data-act="bulk" ${eligible.length ? '' : 'disabled'}>Send summaries to ${eligible.length} ${eligible.length === 1 ? 'author' : 'authors'} with pending royalties</button>`}
+          </div></div>
+        ${donut(tot('paid'), tot('pending'), 'All royalties')}
+      </section>
+
+      ${over.length ? `<section class="bl-card"><div class="bl-card-h"><h2>Needs attention</h2><span class="bl-sub">Overdue: pending for more than 90 days since the last payout, or never paid</span></div>
+        ${over.map(v => `<div class="bl-row click" data-open="${esc(v.author.author_id)}" style="grid-template-columns:1fr auto auto">
+          <div><div class="bl-name">${esc(v.author.name)}</div><div class="bl-sub">Late on ${v.rows.filter(r => r.row && r.row.payout_status === 'Overdue').map(r => esc(r.title)).join(', ')}</div></div>
+          <span class="bl-badge s-over bl-num">Overdue ${inr(overAmt(v))}</span>
+          <button class="bl-btn ghost sm" data-open="${esc(v.author.author_id)}">Open</button></div>`).join('')}</section>` : ''}
+
+      <section class="bl-card bl-kpis" aria-label="Totals across all authors">
+        <div class="bl-kpi" style="--kpi:var(--ink)"><span>Royalty earned</span><b class="bl-num">${inr(tot('earned'))}</b></div>
+        <div class="bl-kpi" style="--kpi:var(--paid)"><span>Paid out</span><b class="bl-num">${inr(tot('paid'))}</b></div>
+        <div class="bl-kpi" style="--kpi:var(--coral)"><span>Pending payouts</span><b class="bl-num">${inr(tot('pending'))}</b></div>
+        <div class="bl-kpi" style="--kpi:var(--over)"><span>Overdue authors</span><b class="bl-num">${over.length}</b></div></section>
+
+      <section class="bl-card" id="bl-authors"><div class="bl-card-h"><h2>Authors</h2>
+        <div class="bl-tools">
+          <input class="bl-input" type="search" placeholder="Search by author name" aria-label="Search by author name" value="${esc(S.q)}" data-f="q">
+          <select class="bl-input" style="min-width:150px" aria-label="Filter by city" data-f="city"><option value="">All cities</option>
+            ${cities.map(c => `<option${c === S.city ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+          <div class="bl-seg" role="group" aria-label="Filter by payout status">${['All', 'Overdue', 'Pending', 'Fully Paid'].map(x =>
+            `<button data-status="${x}" aria-pressed="${S.status === x}">${x}</button>`).join('')}</div></div></div>
+        <div class="bl-row head" style="grid-template-columns:${grid}"><span>Author</span><span class="bl-hide-sm">City</span><span class="bl-hide-sm r">Books</span>
+          <span class="bl-hide-sm r">Earned</span><span class="bl-hide-sm r">Pending</span><span>Status</span><span class="bl-hide-sm">Last summary</span><span></span></div>
+        ${list.length ? list.map(v => { const l = lastLog(v.author.author_id); return `<div class="bl-row click" data-open="${esc(v.author.author_id)}" style="grid-template-columns:${grid}">
+          <div><div class="bl-name">${esc(v.author.name)}</div><div class="bl-sub">${esc(v.author.email)}</div></div>
+          <span class="bl-hide-sm">${esc(v.author.city)}</span><span class="bl-hide-sm r bl-num">${v.rows.length}</span>
+          <span class="bl-hide-sm r bl-num">${inr(v.s.totals.earned)}</span><span class="bl-hide-sm r bl-num">${inr(v.s.totals.pending)}</span>
+          <span>${badge(v.s.payout_status)}</span>
+          <span class="bl-hide-sm bl-sub">${l ? `${logStatusBadge(logState(l))}` : 'Not sent'}</span>
+          <button class="bl-btn ghost sm" data-open="${esc(v.author.author_id)}">Open</button></div>`; }).join('')
+          : `<div class="bl-empty">No authors match these filters. <button class="bl-btn ghost sm" data-act="clear">Clear filters</button></div>`}
+      </section>
+
+      <section class="bl-card" id="bl-log"><div class="bl-card-h"><h2>Notification log</h2><span class="bl-sub">Every royalty summary request and what n8n reported back</span></div>
+        ${logs.length ? `<div class="bl-row head" style="grid-template-columns:1.4fr .8fr .9fr 1.1fr 1.1fr 2.2fr"><span>Author</span><span class="bl-hide-sm">Trigger</span><span>Status</span><span class="bl-hide-sm">Requested</span><span class="bl-hide-sm">Completed</span><span class="bl-hide-sm">Email subject or error</span></div>` +
+          logs.slice(0, S.logAll ? logs.length : 12).map(l => `<div class="bl-row click" data-log="${esc(l.log_id)}" style="grid-template-columns:1.4fr .8fr .9fr 1.1fr 1.1fr 2.2fr">
+            <span class="bl-name">${esc((byId[l.author_id] || { author: { name: l.author_id } }).author.name)}</span><span class="bl-hide-sm">${esc(l.trigger_type || 'Single')}</span>
+            <span>${logStatusBadge(logState(l))}</span><span class="bl-hide-sm bl-sub">${fmtTime(l.created)}</span><span class="bl-hide-sm bl-sub">${l.completed_at ? fmtTime(l.completed_at) : '—'}</span>
+            <span class="bl-hide-sm ${l.status === 'Failed' ? '' : 'bl-sub'}" style="${l.status === 'Failed' ? 'color:var(--over)' : ''}">${esc(l.status === 'Failed' ? l.error_message : logState(l) === 'Timed out' ? 'No reply from n8n within 90 seconds' : l.email_subject || '')}</span></div>`).join('') +
+          (logs.length > 12 && !S.logAll ? `<div class="bl-empty" style="padding:14px"><button class="bl-btn ghost sm" data-act="log-all">Show all ${logs.length}</button></div>` : '')
+          : `<div class="bl-empty">No summaries sent yet. Open an author and choose Generate &amp; Send, or use the bulk button above.</div>`}
+      </section>
+    </main>
+    ${S.open && byId[S.open] ? drawer(byId[S.open]) : ''}${S.log ? logDrawer(logs.find(l => l.log_id === S.log)) : ''}`;
+    // A live update keeps the open drawer where it was instead of sliding it in again.
+    const d = root.querySelector('.bl-drawer');
+    if (d && prev && prev.getAttribute('aria-label') === d.getAttribute('aria-label')) { d.style.animation = 'none'; d.scrollTop = prevTop; }
+
+    function drawer(v) {
+      const id = v.author.author_id, mine = logs.filter(l => l.author_id === id), l = mine[0];
+      const busy = sending(id);
+      const result = !l || busy ? '' : logState(l) === 'Success'
+        ? `<div class="bl-note s-paid">Sent ${fmtTime(l.completed_at || l.created)}: “${esc(l.email_subject)}”</div>`
+        : `<div class="bl-note bl-err">${logState(l) === 'Timed out' ? 'No reply from n8n within 90 seconds. Try again; duplicates are blocked for 2 minutes.' : `Failed ${fmtTime(l.completed_at || l.created)}: ${esc(l.error_message)}`}</div>`;
+      return `<div class="bl-scrim" data-act="close"></div><aside class="bl-drawer" role="dialog" aria-modal="true" aria-label="${esc(v.author.name)}">
+        <button class="bl-close" data-act="close" aria-label="Close">×</button>
+        <div class="bl-drawer-h"><div>${badge(v.s.payout_status)}</div><h2>${esc(v.author.name)}</h2>
+          <div class="bl-meta"><span>${esc(v.author.email)}</span><span>${esc(v.author.phone)}</span><span>${esc(v.author.city)}</span><span>Joined ${fmtDate(v.author.joined_date)}</span></div>
+          <p style="margin:0">${statusLine(v, false)}</p>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="bl-btn" data-gen="${esc(id)}" ${busy ? 'disabled' : ''}>${busy ? 'Generating summary…' : 'Generate &amp; Send Royalty Summary'}</button>
+            ${busy ? '<span class="bl-sub">Usually 5 to 20 seconds</span>' : ''}</div>${result}</div>
+        <div class="bl-drawer-b">${kpisHtml(v.s)}
+          <section class="bl-card"><div class="bl-card-h"><h2>Books</h2></div>${booksHtml(v)}</section>
+          <section class="bl-card"><div class="bl-card-h"><h2>Payout history</h2></div>${payoutsHtml(v)}</section>
+          ${l && l.email_body ? `<section class="bl-card"><div class="bl-card-h"><h2>Latest summary</h2><span class="bl-sub">${esc(l.email_subject)}</span></div><div class="bl-email">${esc(l.email_body)}</div></section>` : ''}
+        </div></aside>`;
+    }
+    function logDrawer(l) {
+      if (!l) return '';
+      return `<div class="bl-scrim" data-act="close"></div><aside class="bl-drawer" role="dialog" aria-modal="true" aria-label="Notification">
+        <button class="bl-close" data-act="close" aria-label="Close">×</button>
+        <div class="bl-drawer-h"><div>${logStatusBadge(logState(l))}</div><h2>${esc((byId[l.author_id] || { author: { name: l.author_id } }).author.name)}</h2>
+          <div class="bl-meta"><span>${esc(l.trigger_type || 'Single')} trigger</span><span>Requested ${fmtTime(l.created)}</span><span>Completed ${l.completed_at ? fmtTime(l.completed_at) : '—'}</span><span>By ${esc(l.triggered_by)}</span></div></div>
+        <div class="bl-drawer-b">${l.status === 'Failed' ? `<div class="bl-note bl-err">${esc(l.error_message)}</div>` : ''}
+          ${l.email_body ? `<section class="bl-card"><div class="bl-card-h"><h2>${esc(l.email_subject)}</h2></div><div class="bl-email">${esc(l.email_body)}</div></section>` : ''}
+          <button class="bl-btn ghost" data-open="${esc(l.author_id)}">Open author</button></div></aside>`;
+    }
+  }
+
+  // The webhook payload is built here from the data Bubble already gave this admin, so Bubble passes it to n8n as is.
+  function send(id, trigger) {
+    const a = blRead('authors').find(x => x.author_id === id);
+    if (!a) return;
+    const books = blRead('books').filter(b => b.author_id === id).map(({ author_id, ...b }) => b);
+    S.recent[id] = Date.now();
+    bubbleCall('generate', [id, trigger, JSON.stringify({ author: { author_id: a.author_id, name: a.name, email: a.email, city: a.city }, books, as_of_date: a.status_as_of || null })]);
+  }
+  function bulkStep() {
+    const b = S.bulk;
+    if (!b || b.stopped || b.i >= b.ids.length) return render();
+    send(b.ids[b.i], 'Bulk'); b.i++; render();
+    if (b.i < b.ids.length) S.bulkTimer = setTimeout(bulkStep, BULK_GAP_MS);
+  }
+
+  window.BL_render = render;
+  if (!S.wired) {
+    S.wired = true;
+    // Events are delegated on the persistent root, so they survive every re-render.
+    root.addEventListener('click', e => {
+      const t = e.target.closest('[data-open],[data-gen],[data-log],[data-act],[data-status]');
+      if (!t) return;
+      if (t.dataset.gen) { send(t.dataset.gen, 'Single'); }
+      else if (t.dataset.open) { S.open = t.dataset.open; S.log = null; }
+      else if (t.dataset.log) { S.log = t.dataset.log; S.open = null; }
+      else if (t.dataset.status) { S.status = t.dataset.status; }
+      else if (t.dataset.act === 'close') { S.open = S.log = null; }
+      else if (t.dataset.act === 'clear') { S.q = ''; S.city = ''; S.status = 'All'; }
+      else if (t.dataset.act === 'log-all') { S.logAll = true; }
+      else if (t.dataset.act === 'logout') { return bubbleCall('logout', 'x'); }
+      else if (t.dataset.act === 'bulk-stop') { if (S.bulk) S.bulk.stopped = true; clearTimeout(S.bulkTimer); S.bulk = null; }
+      else if (t.dataset.act === 'bulk') {
+        const books = blRead('books'), payouts = blRead('payouts');
+        const ids = blRead('authors').map(a => authorView(a, books, payouts)).filter(v => v.s.totals.pending > 0).map(v => v.author.author_id);
+        S.bulk = { ids, i: 0, started: Date.now() }; return bulkStep();
+      } else return;
+      render();
+    });
+    root.addEventListener('input', e => {
+      const f = e.target.dataset.f; if (!f) return;
+      S[f] = e.target.value; const pos = e.target.selectionStart; render();
+      const el = root.querySelector(`[data-f="${f}"]`); el.focus(); if (f === 'q') el.setSelectionRange(pos, pos);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.open || S.log)) { S.open = S.log = null; render(); } });
+    // While a request is pending, re-check every 10 s so a stuck one flips to "Timed out" without a reload.
+    setInterval(() => { if (document.activeElement?.tagName !== 'INPUT' && blRead('logs').some(l => l.status === 'Pending')) window.BL_render(); }, 10000);
+  }
+  render();
+})();
+
+} };
+const me = blRead('me')[0];
+(!me || !me.email ? VIEW.login : me.role === 'Admin' ? VIEW.admin : VIEW.dashboard)();
+})();</script></body></html>

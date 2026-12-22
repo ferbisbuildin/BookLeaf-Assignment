@@ -1,0 +1,12 @@
+.env
+.claude-flow/
+.swarm/
+.remember/
+node_modules/
+
+ss/
+Book2.json
+MEMORY.md
+bookleaf-assignment-decisions.md
+
+[OK] Command outcome recorded
