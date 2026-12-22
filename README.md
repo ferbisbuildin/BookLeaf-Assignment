@@ -6,8 +6,9 @@ Authors log in and see their books, royalties, payout history and payout status.
 
 | | |
 |---|---|
-| **Bubble app** | `vardanagarwal11` |
-| **Test logins** | Admin: `admin@bookleaf.test` · Author: `priya.sharma@email.com` (passwords shared separately) |
+| **Live app** | https://vardanagarwal11.bubbleapps.io |
+| **Admin login** | `admin@bookleaf.test` / `j49{xDG<` |
+| **Author login** | `priya.sharma@email.com` / `m<YI5y/3` |
 | **n8n workflow** | "BookLeaf - Royalty Summary Generator" (`n8n/royalty_summary_workflow.json`) |
 
 ## Architecture
