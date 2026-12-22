@@ -1,0 +1,30 @@
+<script>/* Admin-only "Test logins" card. Lives in its own Bubble HTML element and attaches itself to the admin page.
+   bubble_fn_temppw([email]) runs Bubble's "Assign a temp password to a user"; that workflow calls blTempPw(password). */
+(function () {
+  if (window.blPwTool) return; window.blPwTool = 1;
+  const S = { e: '', v: '' };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  window.blTempPw = pw => { S.v = pw || 'No user with that email'; draw(); };
+  function draw() {
+    const r = document.getElementById('bl-root'), main = r && r.querySelector('main.bl-page');
+    if (!main || !r.querySelector('#bl-log')) return; // admin page only
+    let c = r.querySelector('#bl-logins');
+    if (!c) {
+      c = document.createElement('section'); c.className = 'bl-card'; c.id = 'bl-logins';
+      c.innerHTML = '<div class="bl-card-h"><h2>Test logins</h2><span class="bl-sub">Gives an account a new temporary password and shows it here</span></div>'
+        + '<div class="bl-tools" style="padding:14px"><input class="bl-input" type="email" placeholder="User email" aria-label="User email">'
+        + '<button class="bl-btn" type="button">Make temporary password</button><span class="bl-pw"></span></div>';
+      main.appendChild(c);
+      const i = c.querySelector('input'); i.value = S.e; i.oninput = () => { S.e = i.value; };
+      c.querySelector('button').onclick = () => {
+        if (!S.e.trim()) return;
+        S.v = 'Working…'; draw();
+        if (window.bubble_fn_temppw) window.bubble_fn_temppw([S.e.trim()]);
+      };
+    }
+    const html = S.v ? 'Password for ' + esc(S.e) + ': <code style="user-select:all">' + esc(S.v) + '</code>' : '';
+    const out = c.querySelector('.bl-pw'); if (out.innerHTML !== html) out.innerHTML = html; // no-op writes keep the observer from looping
+  }
+  new MutationObserver(draw).observe(document.body, { childList: true, subtree: true });
+  draw();
+})();</script>
