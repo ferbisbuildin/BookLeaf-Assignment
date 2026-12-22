@@ -135,6 +135,9 @@ if (!email.subject || !email.body) {
   if (m) email = { subject: m[1].trim(), body: m[2].trim() };
 }
 if (!email.subject || !email.body) throw new Error('AI reply was not a usable email (no subject and body): ' + text.slice(0, 120));
+// Seen live: the model "corrected" a figure mid-email ("earned ₹18,450; wait, it has earned ₹1,845"). Never send that.
+const slip = email.body.match(/[^.\\n]*\\b(wait|actually|correction|I mean)\\b\\s*[,:;-][^.\\n]*/i);
+if (slip) throw new Error('AI email corrected itself mid-text, not sent. Try again: "' + slip[0].trim().slice(0, 100) + '"');
 return [{ json: { subject: email.subject, body: email.body } }];
 `.trim();
 
@@ -172,7 +175,7 @@ const nodes = [
   { name: 'Build AI Prompt', type: 'n8n-nodes-base.code', typeVersion: 2, position: [660, 200],
     onError: 'continueErrorOutput', parameters: { jsCode: promptCode } },
   // Provider fallback chain: free tiers rate-limit or go down (seen live: Gemini 503, OpenRouter removed 2026-12-22: unusable replies), so a failure moves to the next provider.
-  aiNode('AI: Gemini', [880, 100], 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', 'gemini-flash-lite-latest', 'GEMINI_KEY', 'Gemini (Bearer)', 15000),
+  aiNode('AI: Gemini', [880, 100], 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', 'gemini-flash-latest', 'GEMINI_KEY', 'Gemini (Bearer)', 15000),
   aiNode('AI: Experiential (fallback)', [880, 420], 'https://api.experientiallabs.ai/v1/chat/completions', 'gpt-6-luna:free', 'AI_KEY', 'Experiential Labs (Bearer)', 18000),
   { name: 'Parse AI Output', type: 'n8n-nodes-base.code', typeVersion: 2, position: [1100, 200],
     onError: 'continueErrorOutput', parameters: { jsCode: parseCode } },

@@ -124,7 +124,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ ...$('Build AI Prompt').first().json.request, model: 'gemini-flash-lite-latest' }) }}",
+        "jsonBody": "={{ JSON.stringify({ ...$('Build AI Prompt').first().json.request, model: 'gemini-flash-latest' }) }}",
         "options": {
           "timeout": 15000
         }
@@ -170,7 +170,7 @@
       ],
       "onError": "continueErrorOutput",
       "parameters": {
-        "jsCode": "const text = ($input.first().json.choices || [])[0]?.message?.content || '';\n// Asked for JSON; tolerate code fences or text around it, and a plain \"Subject: ...\" email as a last resort.\nconst match = text.match(/\\{[\\s\\S]*\\}/);\nlet email = {};\ntry { email = match ? JSON.parse(match[0]) : {}; } catch (e) { email = {}; }\nif (!email.subject || !email.body) {\n  const m = text.trim().match(/^\\s*Subject:\\s*(.+)\\n+([\\s\\S]+)$/i);\n  if (m) email = { subject: m[1].trim(), body: m[2].trim() };\n}\nif (!email.subject || !email.body) throw new Error('AI reply was not a usable email (no subject and body): ' + text.slice(0, 120));\nreturn [{ json: { subject: email.subject, body: email.body } }];"
+        "jsCode": "const text = ($input.first().json.choices || [])[0]?.message?.content || '';\n// Asked for JSON; tolerate code fences or text around it, and a plain \"Subject: ...\" email as a last resort.\nconst match = text.match(/\\{[\\s\\S]*\\}/);\nlet email = {};\ntry { email = match ? JSON.parse(match[0]) : {}; } catch (e) { email = {}; }\nif (!email.subject || !email.body) {\n  const m = text.trim().match(/^\\s*Subject:\\s*(.+)\\n+([\\s\\S]+)$/i);\n  if (m) email = { subject: m[1].trim(), body: m[2].trim() };\n}\nif (!email.subject || !email.body) throw new Error('AI reply was not a usable email (no subject and body): ' + text.slice(0, 120));\n// Seen live: the model \"corrected\" a figure mid-email (\"earned ₹18,450; wait, it has earned ₹1,845\"). Never send that.\nconst slip = email.body.match(/[^.\\n]*\\b(wait|actually|correction|I mean)\\b\\s*[,:;-][^.\\n]*/i);\nif (slip) throw new Error('AI email corrected itself mid-text, not sent. Try again: \"' + slip[0].trim().slice(0, 100) + '\"');\nreturn [{ json: { subject: email.subject, body: email.body } }];"
       }
     },
     {
