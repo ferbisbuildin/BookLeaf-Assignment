@@ -66,7 +66,7 @@ User ──1:1── Author ──1:N── Book
 - **Green (Fully Paid):** nothing pending. **Red (Overdue):** pending, and the last payout (or publication, if never paid) was more than 90 days ago. **Yellow (Pending):** everything else. **Grey:** not published.
 - **₹1,000 minimum:** a total under ₹1,000 rolls over to the next quarter, so it shows as Pending, never Overdue.
 - **Next payout:** the first "quarter end + 45 days" on or after today.
-- **"Today" is fixed at 1 Jan 2026**, because every payout in the dataset is from 2025. Measured against the real date, every pending book would be red.
+- **Figures are calculated as of 1 Jan 2026, the sample dataset's as-of date.** Every payout in the dataset is from 2025, so measured against the real date every pending book would be Overdue and the Pending state could never appear. The pinning is deliberate, and both portals say so in a line under the header: "Sample dataset · royalties calculated as of 1 Jan 2026". To use the real date, leave `status_as_of` empty.
 
 **Privacy rules:** admins see everything. An author sees only their own Author, Books and Payouts, and nothing in NotificationLog. Users see only themselves. Everyone else sees nothing and can't search.
 
@@ -117,7 +117,7 @@ sequenceDiagram
 
 ## UI
 - **One responsive interface** (`bubble-ui/`) for three views: login, author dashboard and admin portal. It uses BookLeaf's colours and works down to phone width.
-- **Author dashboard:** greeting with their status in one line, earned/paid donut, totals, a card per book (production progress bar for unpublished books) and payout history.
+- **Author dashboard:** greeting with their status in one line, earned/paid donut, totals, My books (cards by default, or a table with title, ISBN, genre, status, publication date, MRP and platforms; the table scrolls sideways on phones) and payout history.
 - **Admin portal:** overdue authors first, totals, search and filter by city and status, an author drawer with Generate & Send, bulk send, and a live notification log.
 - **New accounts with no books** get a welcome page explaining how payouts work, instead of an empty dashboard.
 - **"Test logins" card (admin only):** gives any email a temporary password. If the email has no account yet, it creates one and links it to the matching author.

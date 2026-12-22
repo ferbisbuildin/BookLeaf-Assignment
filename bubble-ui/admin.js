@@ -47,6 +47,7 @@
     const prev = root.querySelector('.bl-drawer'), prevTop = prev ? prev.scrollTop : 0;
     root.innerHTML = nav([{ label: 'Authors', href: '#bl-authors', on: true }, { label: 'Notification log', href: '#bl-log' }], me) + `
     <main class="bl-page" id="bl-top">
+      ${views.length ? asOfNote(views[0].asOf) : ''}
       <section class="bl-hero">
         <div><h1 class="bl-hello">${hello}, ${esc(firstName(me.name || 'team'))}</h1>
           <p class="bl-lede">${over.length ? `${over.length} ${over.length === 1 ? 'author is' : 'authors are'} waiting on overdue royalties, ${inr(over.reduce((t, v) => t + overAmt(v), 0))} in total. Start there.` : 'No overdue royalties right now.'}

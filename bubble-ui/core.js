@@ -164,6 +164,18 @@ function kpisHtml(s) {
     <div class="bl-kpi" style="--kpi:var(--coral)"><span>Pending</span><b class="bl-num">${inr(s.totals.pending)}</b></div></section>`;
 }
 
+// "Today" is pinned to the sample dataset's as-of date (see README); this line says so wherever figures appear.
+const asOfNote = d => `<p class="bl-asof">Sample dataset · royalties calculated as of ${fmtDate(d.toISOString().slice(0, 10))}</p>`;
+
+// The brief's listing: title, ISBN, genre, status, publication date, MRP, platforms. Scrolls sideways on phones.
+function booksTableHtml(v) {
+  if (!v.rows.length) return '';
+  return `<div class="bl-table-wrap"><table class="bl-table"><thead><tr><th>Title</th><th>ISBN</th><th>Genre</th><th>Status</th><th>Published</th><th class="r">MRP</th><th>Available on</th></tr></thead><tbody>
+    ${v.rows.map(b => `<tr><td class="bl-name">${esc(b.title)}</td><td class="bl-num">${esc(b.isbn || '—')}</td><td>${esc(b.genre)}</td><td>${badge(b.row ? b.row.payout_status : 'Not Published')}<div class="bl-sub">${esc(b.status)}</div></td>
+      <td>${b.publication_date ? fmtDate(b.publication_date) : '—'}</td><td class="r bl-num">${b.mrp != null ? inr(b.mrp) : '—'}</td><td>${b.available_on.length ? b.available_on.map(esc).join(', ') : '—'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
 function booksHtml(v) {
   if (!v.rows.length) return `<div class="bl-empty">No books yet. Once a manuscript is with us it shows up here.</div>`;
   return v.rows.map(b => {

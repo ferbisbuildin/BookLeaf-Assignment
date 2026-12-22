@@ -1,6 +1,7 @@
 // Author dashboard. Bubble's privacy rules mean the searches only ever return this author's own records.
 (function () {
   const root = blRoot();
+  const S = window.BL_STATE;
   const me = blRead('me')[0] || {};
   const author = blRead('authors')[0];
   if (!author) {
@@ -39,11 +40,11 @@
     live && `${live} ${live === 1 ? 'book' : 'books'} live`,
     prod && `${prod} in production`,
     s.totals.pending > 0 && !overdue && !s.below_minimum_threshold && `Next payout by ${fmtDate(s.next_payout_date)}`,
-    `Figures as of ${fmtDate(v.asOf.toISOString().slice(0, 10))}`,
   ].filter(Boolean);
 
   root.innerHTML = nav([{ label: 'Overview', href: '#bl-top', on: true }, { label: 'My books', href: '#bl-books' }, { label: 'Payouts', href: '#bl-payouts' }], me) + `
   <main class="bl-page" id="bl-top">
+    ${asOfNote(v.asOf)}
     <section class="bl-hero">
       <div><h1 class="bl-hello">Hi ${esc(firstName(author.name))}</h1>
         <p class="bl-lede">${statusLine(v)}</p>
@@ -52,7 +53,9 @@
     </section>
     ${live ? kpisHtml(s) : ''}
     <section class="bl-card" id="bl-books"><div class="bl-card-h"><h2>My books</h2>
-      <span class="bl-sub">Green: paid up. Amber: pending, within the payout cycle. Red: overdue.</span></div>${booksHtml(v)}</section>
+      <span class="bl-sub">Green: paid up. Amber: pending, within the payout cycle. Red: overdue.</span>
+      ${v.rows.length ? `<div class="bl-seg" role="group" aria-label="Book view">${['Cards', 'Table'].map(x => `<button data-books="${x}" aria-pressed="${(S.booksView || 'Cards') === x}">${x}</button>`).join('')}</div>` : ''}</div>
+      ${(S.booksView || 'Cards') === 'Table' ? booksTableHtml(v) : booksHtml(v)}</section>
     <section class="bl-card" id="bl-payouts"><div class="bl-card-h"><h2>Payout history</h2>
       <span class="bl-sub">Paid by bank transfer, within 45 days of each quarter ending</span></div>${payoutsHtml(v)}</section>
     <p class="bl-sub" style="text-align:center;margin:8px 0 0">BookLeaf author dashboard. Questions about a figure? Reply to any royalty email and our author relations team will help.</p>
@@ -61,5 +64,6 @@
 
   function wire() {
     root.querySelector('[data-act=logout]')?.addEventListener('click', () => bubbleCall('logout', 'x'));
+    root.querySelectorAll('[data-books]').forEach(b => b.addEventListener('click', () => { S.booksView = b.dataset.books; VIEW.dashboard(); }));
   }
 })();

@@ -122,6 +122,12 @@
 .bl-seg { display: inline-flex; background: #f6eeea; border-radius: 999px; padding: 3px; }
 .bl-seg button { border: 0; background: none; padding: 6px 13px; border-radius: 999px; cursor: pointer; font-size: 13.5px; color: var(--muted); }
 .bl-seg button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.bl-asof { margin: -6px 0 -8px; font-size: 13px; color: var(--muted); }
+.bl-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bl-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px; }
+.bl-table th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); background: #fdf8f5; padding: 10px 14px; white-space: nowrap; }
+.bl-table td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.bl-table .r { text-align: right; }
 .bl-empty { padding: 36px 22px; text-align: center; color: var(--muted); }
 
 /* Drawer (admin author detail) */
@@ -445,6 +451,18 @@ function kpisHtml(s) {
     <div class="bl-kpi" style="--kpi:var(--coral)"><span>Pending</span><b class="bl-num">${inr(s.totals.pending)}</b></div></section>`;
 }
 
+// "Today" is pinned to the sample dataset's as-of date (see README); this line says so wherever figures appear.
+const asOfNote = d => `<p class="bl-asof">Sample dataset · royalties calculated as of ${fmtDate(d.toISOString().slice(0, 10))}</p>`;
+
+// The brief's listing: title, ISBN, genre, status, publication date, MRP, platforms. Scrolls sideways on phones.
+function booksTableHtml(v) {
+  if (!v.rows.length) return '';
+  return `<div class="bl-table-wrap"><table class="bl-table"><thead><tr><th>Title</th><th>ISBN</th><th>Genre</th><th>Status</th><th>Published</th><th class="r">MRP</th><th>Available on</th></tr></thead><tbody>
+    ${v.rows.map(b => `<tr><td class="bl-name">${esc(b.title)}</td><td class="bl-num">${esc(b.isbn || '—')}</td><td>${esc(b.genre)}</td><td>${badge(b.row ? b.row.payout_status : 'Not Published')}<div class="bl-sub">${esc(b.status)}</div></td>
+      <td>${b.publication_date ? fmtDate(b.publication_date) : '—'}</td><td class="r bl-num">${b.mrp != null ? inr(b.mrp) : '—'}</td><td>${b.available_on.length ? b.available_on.map(esc).join(', ') : '—'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
 function booksHtml(v) {
   if (!v.rows.length) return `<div class="bl-empty">No books yet. Once a manuscript is with us it shows up here.</div>`;
   return v.rows.map(b => {
@@ -520,6 +538,7 @@ dashboard: () => {
 // Author dashboard. Bubble's privacy rules mean the searches only ever return this author's own records.
 (function () {
   const root = blRoot();
+  const S = window.BL_STATE;
   const me = blRead('me')[0] || {};
   const author = blRead('authors')[0];
   if (!author) {
@@ -558,11 +577,11 @@ dashboard: () => {
     live && `${live} ${live === 1 ? 'book' : 'books'} live`,
     prod && `${prod} in production`,
     s.totals.pending > 0 && !overdue && !s.below_minimum_threshold && `Next payout by ${fmtDate(s.next_payout_date)}`,
-    `Figures as of ${fmtDate(v.asOf.toISOString().slice(0, 10))}`,
   ].filter(Boolean);
 
   root.innerHTML = nav([{ label: 'Overview', href: '#bl-top', on: true }, { label: 'My books', href: '#bl-books' }, { label: 'Payouts', href: '#bl-payouts' }], me) + `
   <main class="bl-page" id="bl-top">
+    ${asOfNote(v.asOf)}
     <section class="bl-hero">
       <div><h1 class="bl-hello">Hi ${esc(firstName(author.name))}</h1>
         <p class="bl-lede">${statusLine(v)}</p>
@@ -571,7 +590,9 @@ dashboard: () => {
     </section>
     ${live ? kpisHtml(s) : ''}
     <section class="bl-card" id="bl-books"><div class="bl-card-h"><h2>My books</h2>
-      <span class="bl-sub">Green: paid up. Amber: pending, within the payout cycle. Red: overdue.</span></div>${booksHtml(v)}</section>
+      <span class="bl-sub">Green: paid up. Amber: pending, within the payout cycle. Red: overdue.</span>
+      ${v.rows.length ? `<div class="bl-seg" role="group" aria-label="Book view">${['Cards', 'Table'].map(x => `<button data-books="${x}" aria-pressed="${(S.booksView || 'Cards') === x}">${x}</button>`).join('')}</div>` : ''}</div>
+      ${(S.booksView || 'Cards') === 'Table' ? booksTableHtml(v) : booksHtml(v)}</section>
     <section class="bl-card" id="bl-payouts"><div class="bl-card-h"><h2>Payout history</h2>
       <span class="bl-sub">Paid by bank transfer, within 45 days of each quarter ending</span></div>${payoutsHtml(v)}</section>
     <p class="bl-sub" style="text-align:center;margin:8px 0 0">BookLeaf author dashboard. Questions about a figure? Reply to any royalty email and our author relations team will help.</p>
@@ -580,6 +601,7 @@ dashboard: () => {
 
   function wire() {
     root.querySelector('[data-act=logout]')?.addEventListener('click', () => bubbleCall('logout', 'x'));
+    root.querySelectorAll('[data-books]').forEach(b => b.addEventListener('click', () => { S.booksView = b.dataset.books; VIEW.dashboard(); }));
   }
 })();
 
@@ -634,6 +656,7 @@ admin: () => {
     const prev = root.querySelector('.bl-drawer'), prevTop = prev ? prev.scrollTop : 0;
     root.innerHTML = nav([{ label: 'Authors', href: '#bl-authors', on: true }, { label: 'Notification log', href: '#bl-log' }], me) + `
     <main class="bl-page" id="bl-top">
+      ${views.length ? asOfNote(views[0].asOf) : ''}
       <section class="bl-hero">
         <div><h1 class="bl-hello">${hello}, ${esc(firstName(me.name || 'team'))}</h1>
           <p class="bl-lede">${over.length ? `${over.length} ${over.length === 1 ? 'author is' : 'authors are'} waiting on overdue royalties, ${inr(over.reduce((t, v) => t + overAmt(v), 0))} in total. Start there.` : 'No overdue royalties right now.'}
